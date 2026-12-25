@@ -1,0 +1,30 @@
+# Zippto Night Owl — Streamlit Community Cloud & Local Dependencies (Phase 8)
+# Compatible with Python 3.11+ on Linux, macOS, and Windows.
+
+# --- Core Data Engineering & Analytical Database ---
+pandas>=2.2.0,<3.0.0
+numpy>=1.26.0,<3.0.0
+duckdb>=1.1.0,<2.0.0
+
+# --- Statistics, Experimentation & Forecasting ---
+scipy>=1.13.0,<2.0.0
+statsmodels>=0.14.2,<1.0.0
+scikit-learn>=1.5.0,<2.0.0
+
+# --- Dashboard & Visualizations ---
+streamlit>=1.39.0,<2.0.0
+plotly>=5.24.0,<6.0.0
+
+# --- PDF Reporting (stdlib PDF 1.4 fallback also built in) ---
+reportlab>=4.2.5,<5.0.0
+
+# --- Optional Cloud LLM (only if enabling Gemini NL->SQL via Streamlit Secrets) ---
+# google-genai>=1.0.0
+
+# --- Optional Local-Only Ollama / Heavy RAG (do NOT enable on free Streamlit Cloud) ---
+# ollama>=0.3.3,<1.0.0
+# faiss-cpu>=1.8.0,<2.0.0
+# sentence-transformers>=3.1.0,<4.0.0
+
+# --- Testing ---
+pytest>=8.3.0,<9.0.0

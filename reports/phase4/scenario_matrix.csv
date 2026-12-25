@@ -1,0 +1,21 @@
+category,scenario,is_actual,rider_cost,incremental_cost,contribution_margin,cm_per_order,simulated_orders,simulated_delivery_fees,fixed_store_cost
+Rider Cost,Actual Baseline,True,1701894.0,0.0,-631513.38,-21.52,,,
+Rider Cost,Rider Cost +10%,False,1872083.4,170189.4,-801702.78,-27.32,,,
+Rider Cost,Rider Cost +15%,False,1957178.1,255284.1,-886797.48,-30.22,,,
+Rider Cost,Rider Cost +20%,False,2042272.8,340378.8,-971892.18,-33.12,,,
+Order Volume,Volume -10%,False,,,-774442.04,-29.33,26409,,
+Order Volume,Actual Baseline,True,,,-631513.38,-21.52,29343,,
+Order Volume,Volume +10%,False,,,-488584.72,-15.14,32277,,
+Order Volume,Volume +20%,False,,,-345656.06,-9.82,35212,,
+Order Volume,Volume +30%,False,,,-202727.39,-5.31,38146,,
+Order Volume,Volume +50%,False,,,83129.93,1.89,44014,,
+Free-Delivery Mix,0% Free-Delivery Orders,False,,,-237663.38,-8.1,,733575.0,
+Free-Delivery Mix,25% Free-Delivery Orders,False,,,-421057.13,-14.35,,550181.25,
+Free-Delivery Mix,50% Free-Delivery Orders,False,,,-604450.88,-20.6,,366787.5,
+Free-Delivery Mix,75% Free-Delivery Orders,False,,,-787844.63,-26.85,,183393.75,
+Free-Delivery Mix,100% Free-Delivery Orders,False,,,-971238.38,-33.1,,0.0,
+Store Cost,"₹1,500/store-night",False,,,85286.62,2.91,,,1344000.0
+Store Cost,"₹1,800/store-night",False,,,-183513.38,-6.25,,,1612800.0
+Store Cost,"₹2,000/store-night",False,,,-362713.38,-12.36,,,1792000.0
+Store Cost,"₹2,300/store-night (Actual)",True,,,-631513.38,-21.52,,,2060800.0
+Store Cost,"₹2,800/store-night",False,,,-1079513.38,-36.79,,,2508800.0

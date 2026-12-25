@@ -1,0 +1,108 @@
+{
+  "source_directory": "public/assets/aistudio",
+  "generated_at_utc": "2026-12-24T15:16:40.997260+00:00",
+  "files": [
+    {
+      "logical_name": "orders",
+      "file_name": "orders_edc4f4fe.csv",
+      "format": "csv",
+      "size_bytes": 36922116,
+      "rows": 340249,
+      "columns": [
+        "order_id",
+        "customer_id",
+        "store_id",
+        "rider_id",
+        "city",
+        "created_at",
+        "source_system",
+        "status",
+        "gmv",
+        "discount",
+        "delivery_fee",
+        "promo_code",
+        "promised_minutes",
+        "delivered_minutes",
+        "is_test"
+      ]
+    },
+    {
+      "logical_name": "customers",
+      "file_name": "customers_27f8a912.csv",
+      "format": "csv",
+      "size_bytes": 1172579,
+      "rows": 42000,
+      "columns": [
+        "customer_id",
+        "city",
+        "signup_date"
+      ]
+    },
+    {
+      "logical_name": "stores",
+      "file_name": "stores_1cb78671.csv",
+      "format": "csv",
+      "size_bytes": 628,
+      "rows": 28,
+      "columns": [
+        "store_id",
+        "city",
+        "night_enabled"
+      ]
+    },
+    {
+      "logical_name": "riders",
+      "file_name": "riders_08f1467a.csv",
+      "format": "csv",
+      "size_bytes": 4094,
+      "rows": 240,
+      "columns": [
+        "rider_id",
+        "city"
+      ]
+    },
+    {
+      "logical_name": "experiment",
+      "file_name": "experiment_assignment_93f293de.csv",
+      "format": "csv",
+      "size_bytes": 1260629,
+      "rows": 42000,
+      "columns": [
+        "customer_id",
+        "experiment_group",
+        "assigned_at"
+      ]
+    },
+    {
+      "logical_name": "cost_rider",
+      "file_name": "cost_rider_by_hour_4f8ba651.csv",
+      "format": "csv",
+      "size_bytes": 208,
+      "rows": 24,
+      "columns": [
+        "hour",
+        "rider_cost_per_order"
+      ]
+    },
+    {
+      "logical_name": "cost_sheet",
+      "file_name": "cost_sheet_fc6edd85.json",
+      "format": "json",
+      "size_bytes": 324,
+      "rows": null,
+      "columns": [
+        "gross_margin_on_goods",
+        "packaging_cost_per_order",
+        "night_store_cost_per_store_per_night_inr",
+        "notes"
+      ]
+    }
+  ],
+  "notes": [
+    "All 7 source files inspected strictly read-only.",
+    "questions.md was not present in the uploaded archive.",
+    "legacy_pos timestamps are UTC (Z suffix); app timestamps are IST (naive local time), verified on 1,547 duplicate pairs spanning both source systems.",
+    "All 10,128 negative GMV rows correspond exactly to status='REFUNDED'.",
+    "All 917 orphan customer IDs correspond exactly to is_test=True orders."
+  ]
+}

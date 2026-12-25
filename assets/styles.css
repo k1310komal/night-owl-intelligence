@@ -1,0 +1,97 @@
+/* Zippto Night Owl — Dark Obsidian & Electric Violet Executive Theme */
+.stApp {
+    background-color: #090B11;
+    color: #F8FAFC;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #0C0E16;
+    border-right: 1px solid #1A1E2F;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #E2E8F0;
+}
+
+section[data-testid="stSidebar"] .stButton > button {
+    background-color: #161A2B;
+    border: 1px solid #2A2F4A;
+    color: #F8FAFC;
+    border-radius: 8px;
+}
+
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: #6366F1;
+    border-color: #6366F1;
+    color: #FFFFFF;
+}
+
+.kpi-card {
+    background: #111420;
+    border: 1px solid #1E2235;
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.35);
+}
+
+.kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.kpi-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #F8FAFC;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.kpi-sub {
+    font-size: 11px;
+    color: #94A3B8;
+    margin-top: 4px;
+}
+
+.kpi-pos { color: #34D399; }
+.kpi-neg { color: #FB7185; }
+.kpi-accent { color: #818CF8; }
+
+.section-note {
+    background: #131426;
+    border: 1px solid #312E81;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #E2E8F0;
+    margin-bottom: 12px;
+}
+
+.page-header {
+    border-bottom: 1px solid #1A1E2F;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin: 0;
+}
+
+.page-subtitle {
+    font-size: 13px;
+    color: #94A3B8;
+    margin-top: 4px;
+}
+
+/* Keep base dark slate anchor token */
+.stDataFrame {
+    background-color: #0F172A;
+    border-radius: 10px;
+}

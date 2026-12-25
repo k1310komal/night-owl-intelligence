@@ -1,0 +1,3 @@
+daypart,delivered_orders,total_gmv,aov,total_discounts,net_gmv_after_refunds
+Night (00:00-04:00 IST),29343,13940154.26,475.08,318078.94,13561155.98
+Day (04:00-24:00 IST),144383,83063651.18,575.3,1693106.82,81559868.43

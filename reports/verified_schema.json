@@ -1,0 +1,91 @@
+{
+  "orders": {
+    "logical_name": "orders",
+    "filename": "orders_edc4f4fe.csv",
+    "primary_key": "order_id",
+    "timestamp_columns": [
+      "created_at"
+    ],
+    "city_column": "city",
+    "monetary_columns": [
+      "gmv",
+      "discount",
+      "delivery_fee"
+    ],
+    "required_columns": [
+      "order_id",
+      "customer_id",
+      "store_id",
+      "rider_id",
+      "city",
+      "created_at",
+      "source_system",
+      "status",
+      "gmv",
+      "discount",
+      "delivery_fee",
+      "promised_minutes",
+      "is_test"
+    ]
+  },
+  "order_status_column": "status",
+  "test_order_flag_column": "is_test",
+  "status_delivered_values": [
+    "DELIVERED"
+  ],
+  "naive_timestamp_assumed_tz": "Asia/Kolkata",
+  "city_alias_map": {
+    "bengaluru": "Bengaluru",
+    "bangalore": "Bengaluru",
+    "blr": "Bengaluru",
+    "mumbai": "Mumbai",
+    "bombay": "Mumbai",
+    "gurugram": "Gurugram",
+    "gurgaon": "Gurugram",
+    "hyderabad": "Hyderabad",
+    "hyd": "Hyderabad"
+  },
+  "supporting_datasets": [
+    {
+      "spec": {
+        "logical_name": "customers",
+        "filename": "customers_27f8a912.csv",
+        "primary_key": "customer_id",
+        "city_column": "city"
+      },
+      "orders_fk_column": "customer_id"
+    },
+    {
+      "spec": {
+        "logical_name": "stores",
+        "filename": "stores_1cb78671.csv",
+        "primary_key": "store_id",
+        "city_column": "city"
+      },
+      "orders_fk_column": "store_id"
+    },
+    {
+      "spec": {
+        "logical_name": "riders",
+        "filename": "riders_08f1467a.csv",
+        "primary_key": "rider_id",
+        "city_column": "city"
+      },
+      "orders_fk_column": "rider_id"
+    },
+    {
+      "spec": {
+        "logical_name": "experiment_assignment",
+        "filename": "experiment_assignment_93f293de.csv",
+        "primary_key": "customer_id"
+      }
+    },
+    {
+      "spec": {
+        "logical_name": "cost_rider_by_hour",
+        "filename": "cost_rider_by_hour_4f8ba651.csv",
+        "primary_key": "hour"
+      }
+    }
+  ]
+}

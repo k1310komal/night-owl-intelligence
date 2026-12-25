@@ -1,0 +1,31 @@
+# Secrets & environment files (NEVER commit real keys)
+.env*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python environments & caches
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Node / Web preview build artifacts
+node_modules/
+build/
+dist/
+coverage/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp

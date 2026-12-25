@@ -1,0 +1,5 @@
+city,control_n,treatment_n,control_orders_per_user,treatment_orders_per_user,rel_lift_pct,orders_ci_95,orders_p_value,cm_pre_control_per_user,cm_pre_treatment_per_user,cm_pre_diff_per_user,cm_pre_p_value,sample_note,orders_ci_95_low,orders_ci_95_high
+Bengaluru,7119,7255,0.6646,0.7359,10.74,"[0.0208, 0.1219]",0.005668,41.0902,28.2375,-12.8527,0.0,"Adequate (n > 3,700/arm)",0.0208,0.1219
+Gurugram,3798,3729,0.628,0.7654,21.88,"[0.0665, 0.2083]",0.000145,38.3549,27.9292,-10.4257,0.0,"Adequate (n > 3,700/arm)",0.0665,0.2083
+Hyderabad,3731,3727,0.6449,0.7124,10.47,"[-0.0017, 0.1367]",0.055727,40.8058,26.5784,-14.2274,0.0,"Adequate (n > 3,700/arm)",-0.0017,0.1367
+Mumbai,6254,6387,0.6503,0.7681,18.12,"[0.0636, 0.172]",2e-05,40.2748,28.01,-12.2648,0.0,"Adequate (n > 3,700/arm)",0.0636,0.172

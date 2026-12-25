@@ -1,0 +1,3 @@
+daypart,total_delivered_orders,eligible_orders_with_eval,missing_delivery_eval,on_time_orders,on_time_pct
+Night (00:00-04:00 IST),29343,29343,0,23566,80.31
+Day (04:00-24:00 IST),144383,144383,0,96136,66.58

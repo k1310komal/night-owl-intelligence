@@ -1,0 +1,3187 @@
+{
+  "meta": {
+    "phase": "Phase 7 \u2014 Advanced Forecasting, Scenarios, Insights & CFO Decision Summary",
+    "generated_on": "2026-12-24",
+    "data_window": "2026-08-03 to 2026-11-22 (112 days / 16 weeks; 56 post-launch nights)",
+    "backend": "sqlite_mirror"
+  },
+  "forecasting": {
+    "backend": "sqlite_mirror",
+    "overall": {
+      "supported": true,
+      "validation_method": "Chronological time-based holdout (train: 42 days [2026-09-28..2026-11-08], test: 14 days [2026-11-09..2026-11-22]) \u2014 NO random split",
+      "history_start": "2026-09-28",
+      "history_end": "2026-11-22",
+      "history_days": 56,
+      "history_total_orders": 29343,
+      "avg_daily_actual": 524.0,
+      "selected_model": "Holt-Winters Seasonal ETS",
+      "selected_model_mae": 16.08,
+      "selected_model_rmse": 22.29,
+      "selected_model_mape_pct": 3.27,
+      "models_compared": [
+        {
+          "model": "Holt-Winters Seasonal ETS",
+          "params": {
+            "alpha": 0.15,
+            "beta": 0.12,
+            "gamma": 0.5
+          },
+          "mae": 16.08,
+          "rmse": 22.29,
+          "mape_pct": 3.27
+        },
+        {
+          "model": "Exponential Smoothing (SES)",
+          "params": {
+            "alpha": 0.2
+          },
+          "mae": 16.21,
+          "rmse": 23.66,
+          "mape_pct": 3.3
+        },
+        {
+          "model": "Moving Average (7-day)",
+          "params": {
+            "window": 7
+          },
+          "mae": 17.54,
+          "rmse": 24.71,
+          "mape_pct": 3.57
+        },
+        {
+          "model": "Seasonal OLS Trend x DOW",
+          "params": {
+            "slope_train": -1.385
+          },
+          "mae": 22.64,
+          "rmse": 25.8,
+          "mape_pct": 4.43
+        }
+      ],
+      "backtest_actual_vs_predicted": [
+        {
+          "date": "2026-11-09",
+          "actual": 509,
+          "predicted": 507.2,
+          "error": 1.8
+        },
+        {
+          "date": "2026-11-10",
+          "actual": 522,
+          "predicted": 524.4,
+          "error": -2.4
+        },
+        {
+          "date": "2026-11-11",
+          "actual": 504,
+          "predicted": 522.5,
+          "error": -18.5
+        },
+        {
+          "date": "2026-11-12",
+          "actual": 510,
+          "predicted": 509.5,
+          "error": 0.5
+        },
+        {
+          "date": "2026-11-13",
+          "actual": 505,
+          "predicted": 525.2,
+          "error": -20.2
+        },
+        {
+          "date": "2026-11-14",
+          "actual": 524,
+          "predicted": 513.4,
+          "error": 10.6
+        },
+        {
+          "date": "2026-11-15",
+          "actual": 493,
+          "predicted": 519.6,
+          "error": -26.6
+        },
+        {
+          "date": "2026-11-16",
+          "actual": 499,
+          "predicted": 508.1,
+          "error": -9.1
+        },
+        {
+          "date": "2026-11-17",
+          "actual": 516,
+          "predicted": 525.3,
+          "error": -9.3
+        },
+        {
+          "date": "2026-11-18",
+          "actual": 551,
+          "predicted": 523.3,
+          "error": 27.7
+        },
+        {
+          "date": "2026-11-19",
+          "actual": 447,
+          "predicted": 510.2,
+          "error": -63.2
+        },
+        {
+          "date": "2026-11-20",
+          "actual": 516,
+          "predicted": 525.9,
+          "error": -9.9
+        },
+        {
+          "date": "2026-11-21",
+          "actual": 505,
+          "predicted": 514.1,
+          "error": -9.1
+        },
+        {
+          "date": "2026-11-22",
+          "actual": 504,
+          "predicted": 520.2,
+          "error": -16.2
+        }
+      ],
+      "trend": {
+        "direction": "decreasing",
+        "ols_slope_orders_per_day": -1.039,
+        "first_7d_avg": 563.7,
+        "last_7d_avg": 505.4,
+        "first_to_last_7d_pct": -10.34
+      },
+      "forecast_start": "2026-11-23",
+      "forecast_end": "2026-12-20",
+      "forecast_28d_total": 13926.0,
+      "forecast_daily_avg": 497.3,
+      "forecast_28d_lower_90": 12371.0,
+      "forecast_28d_upper_90": 15480.0,
+      "historical_daily": [
+        {
+          "date": "2026-09-28",
+          "orders": 581
+        },
+        {
+          "date": "2026-09-29",
+          "orders": 536
+        },
+        {
+          "date": "2026-09-30",
+          "orders": 635
+        },
+        {
+          "date": "2026-10-01",
+          "orders": 559
+        },
+        {
+          "date": "2026-10-02",
+          "orders": 526
+        },
+        {
+          "date": "2026-10-03",
+          "orders": 523
+        },
+        {
+          "date": "2026-10-04",
+          "orders": 586
+        },
+        {
+          "date": "2026-10-05",
+          "orders": 536
+        },
+        {
+          "date": "2026-10-06",
+          "orders": 534
+        },
+        {
+          "date": "2026-10-07",
+          "orders": 514
+        },
+        {
+          "date": "2026-10-08",
+          "orders": 520
+        },
+        {
+          "date": "2026-10-09",
+          "orders": 551
+        },
+        {
+          "date": "2026-10-10",
+          "orders": 587
+        },
+        {
+          "date": "2026-10-11",
+          "orders": 524
+        },
+        {
+          "date": "2026-10-12",
+          "orders": 518
+        },
+        {
+          "date": "2026-10-13",
+          "orders": 564
+        },
+        {
+          "date": "2026-10-14",
+          "orders": 532
+        },
+        {
+          "date": "2026-10-15",
+          "orders": 551
+        },
+        {
+          "date": "2026-10-16",
+          "orders": 546
+        },
+        {
+          "date": "2026-10-17",
+          "orders": 532
+        },
+        {
+          "date": "2026-10-18",
+          "orders": 548
+        },
+        {
+          "date": "2026-10-19",
+          "orders": 490
+        },
+        {
+          "date": "2026-10-20",
+          "orders": 521
+        },
+        {
+          "date": "2026-10-21",
+          "orders": 527
+        },
+        {
+          "date": "2026-10-22",
+          "orders": 496
+        },
+        {
+          "date": "2026-10-23",
+          "orders": 521
+        },
+        {
+          "date": "2026-10-24",
+          "orders": 472
+        },
+        {
+          "date": "2026-10-25",
+          "orders": 533
+        },
+        {
+          "date": "2026-10-26",
+          "orders": 480
+        },
+        {
+          "date": "2026-10-27",
+          "orders": 522
+        },
+        {
+          "date": "2026-10-28",
+          "orders": 543
+        },
+        {
+          "date": "2026-10-29",
+          "orders": 471
+        },
+        {
+          "date": "2026-10-30",
+          "orders": 521
+        },
+        {
+          "date": "2026-10-31",
+          "orders": 494
+        },
+        {
+          "date": "2026-11-01",
+          "orders": 507
+        },
+        {
+          "date": "2026-11-02",
+          "orders": 521
+        },
+        {
+          "date": "2026-11-03",
+          "orders": 525
+        },
+        {
+          "date": "2026-11-04",
+          "orders": 502
+        },
+        {
+          "date": "2026-11-05",
+          "orders": 522
+        },
+        {
+          "date": "2026-11-06",
+          "orders": 524
+        },
+        {
+          "date": "2026-11-07",
+          "orders": 529
+        },
+        {
+          "date": "2026-11-08",
+          "orders": 514
+        },
+        {
+          "date": "2026-11-09",
+          "orders": 509
+        },
+        {
+          "date": "2026-11-10",
+          "orders": 522
+        },
+        {
+          "date": "2026-11-11",
+          "orders": 504
+        },
+        {
+          "date": "2026-11-12",
+          "orders": 510
+        },
+        {
+          "date": "2026-11-13",
+          "orders": 505
+        },
+        {
+          "date": "2026-11-14",
+          "orders": 524
+        },
+        {
+          "date": "2026-11-15",
+          "orders": 493
+        },
+        {
+          "date": "2026-11-16",
+          "orders": 499
+        },
+        {
+          "date": "2026-11-17",
+          "orders": 516
+        },
+        {
+          "date": "2026-11-18",
+          "orders": 551
+        },
+        {
+          "date": "2026-11-19",
+          "orders": 447
+        },
+        {
+          "date": "2026-11-20",
+          "orders": 516
+        },
+        {
+          "date": "2026-11-21",
+          "orders": 505
+        },
+        {
+          "date": "2026-11-22",
+          "orders": 504
+        }
+      ],
+      "daily_forecast": [
+        {
+          "date": "2026-11-23",
+          "predicted_orders": 495.5,
+          "lower_90": 440.0,
+          "upper_90": 551.0
+        },
+        {
+          "date": "2026-11-24",
+          "predicted_orders": 511.2,
+          "lower_90": 455.7,
+          "upper_90": 566.7
+        },
+        {
+          "date": "2026-11-25",
+          "predicted_orders": 520.7,
+          "lower_90": 465.2,
+          "upper_90": 576.2
+        },
+        {
+          "date": "2026-11-26",
+          "predicted_orders": 470.8,
+          "lower_90": 415.3,
+          "upper_90": 526.4
+        },
+        {
+          "date": "2026-11-27",
+          "predicted_orders": 507.9,
+          "lower_90": 452.3,
+          "upper_90": 563.4
+        },
+        {
+          "date": "2026-11-28",
+          "predicted_orders": 503.8,
+          "lower_90": 448.3,
+          "upper_90": 559.3
+        },
+        {
+          "date": "2026-11-29",
+          "predicted_orders": 497.3,
+          "lower_90": 441.8,
+          "upper_90": 552.9
+        },
+        {
+          "date": "2026-11-30",
+          "predicted_orders": 492.0,
+          "lower_90": 436.5,
+          "upper_90": 547.5
+        },
+        {
+          "date": "2026-12-01",
+          "predicted_orders": 507.9,
+          "lower_90": 452.3,
+          "upper_90": 563.4
+        },
+        {
+          "date": "2026-12-02",
+          "predicted_orders": 517.5,
+          "lower_90": 462.0,
+          "upper_90": 573.1
+        },
+        {
+          "date": "2026-12-03",
+          "predicted_orders": 467.8,
+          "lower_90": 412.3,
+          "upper_90": 523.4
+        },
+        {
+          "date": "2026-12-04",
+          "predicted_orders": 505.0,
+          "lower_90": 449.5,
+          "upper_90": 560.5
+        },
+        {
+          "date": "2026-12-05",
+          "predicted_orders": 501.1,
+          "lower_90": 445.6,
+          "upper_90": 556.6
+        },
+        {
+          "date": "2026-12-06",
+          "predicted_orders": 494.8,
+          "lower_90": 439.3,
+          "upper_90": 550.3
+        },
+        {
+          "date": "2026-12-07",
+          "predicted_orders": 489.5,
+          "lower_90": 434.0,
+          "upper_90": 545.1
+        },
+        {
+          "date": "2026-12-08",
+          "predicted_orders": 505.6,
+          "lower_90": 450.0,
+          "upper_90": 561.1
+        },
+        {
+          "date": "2026-12-09",
+          "predicted_orders": 515.3,
+          "lower_90": 459.8,
+          "upper_90": 570.9
+        },
+        {
+          "date": "2026-12-10",
+          "predicted_orders": 465.7,
+          "lower_90": 410.2,
+          "upper_90": 521.3
+        },
+        {
+          "date": "2026-12-11",
+          "predicted_orders": 503.0,
+          "lower_90": 447.5,
+          "upper_90": 558.5
+        },
+        {
+          "date": "2026-12-12",
+          "predicted_orders": 499.2,
+          "lower_90": 443.7,
+          "upper_90": 554.7
+        },
+        {
+          "date": "2026-12-13",
+          "predicted_orders": 493.0,
+          "lower_90": 437.5,
+          "upper_90": 548.5
+        },
+        {
+          "date": "2026-12-14",
+          "predicted_orders": 487.8,
+          "lower_90": 432.3,
+          "upper_90": 543.4
+        },
+        {
+          "date": "2026-12-15",
+          "predicted_orders": 503.9,
+          "lower_90": 448.4,
+          "upper_90": 559.5
+        },
+        {
+          "date": "2026-12-16",
+          "predicted_orders": 513.8,
+          "lower_90": 458.3,
+          "upper_90": 569.3
+        },
+        {
+          "date": "2026-12-17",
+          "predicted_orders": 464.3,
+          "lower_90": 408.8,
+          "upper_90": 519.8
+        },
+        {
+          "date": "2026-12-18",
+          "predicted_orders": 501.6,
+          "lower_90": 446.1,
+          "upper_90": 557.1
+        },
+        {
+          "date": "2026-12-19",
+          "predicted_orders": 497.9,
+          "lower_90": 442.3,
+          "upper_90": 553.4
+        },
+        {
+          "date": "2026-12-20",
+          "predicted_orders": 491.7,
+          "lower_90": 436.2,
+          "upper_90": 547.2
+        }
+      ],
+      "limitations": "Chronological holdout covers 14 days from a 56-day post-launch series (8 weeks). Assumes stable pricing, free-delivery policy, and store hours; cannot foresee promotions, holidays, or weather shocks. SARIMA is executed automatically when statsmodels is installed locally."
+    },
+    "by_city": {
+      "Bengaluru": {
+        "supported": true,
+        "validation_method": "Chronological time-based holdout (train: 42 days [2026-09-28..2026-11-08], test: 14 days [2026-11-09..2026-11-22]) \u2014 NO random split",
+        "history_start": "2026-09-28",
+        "history_end": "2026-11-22",
+        "history_days": 56,
+        "history_total_orders": 10070,
+        "avg_daily_actual": 179.8,
+        "selected_model": "Holt-Winters Seasonal ETS",
+        "selected_model_mae": 10.55,
+        "selected_model_rmse": 12.33,
+        "selected_model_mape_pct": 6.25,
+        "models_compared": [
+          {
+            "model": "Holt-Winters Seasonal ETS",
+            "params": {
+              "alpha": 0.15,
+              "beta": 0.05,
+              "gamma": 0.5
+            },
+            "mae": 10.55,
+            "rmse": 12.33,
+            "mape_pct": 6.25
+          },
+          {
+            "model": "Moving Average (7-day)",
+            "params": {
+              "window": 7
+            },
+            "mae": 9.93,
+            "rmse": 13.53,
+            "mape_pct": 6.17
+          },
+          {
+            "model": "Exponential Smoothing (SES)",
+            "params": {
+              "alpha": 0.2
+            },
+            "mae": 10.21,
+            "rmse": 14.1,
+            "mape_pct": 6.41
+          },
+          {
+            "model": "Seasonal OLS Trend x DOW",
+            "params": {
+              "slope_train": -0.652
+            },
+            "mae": 12.8,
+            "rmse": 14.61,
+            "mape_pct": 7.45
+          }
+        ],
+        "backtest_actual_vs_predicted": [
+          {
+            "date": "2026-11-09",
+            "actual": 145,
+            "predicted": 166.4,
+            "error": -21.4
+          },
+          {
+            "date": "2026-11-10",
+            "actual": 166,
+            "predicted": 177.5,
+            "error": -11.5
+          },
+          {
+            "date": "2026-11-11",
+            "actual": 172,
+            "predicted": 170.5,
+            "error": 1.5
+          },
+          {
+            "date": "2026-11-12",
+            "actual": 171,
+            "predicted": 152.7,
+            "error": 18.3
+          },
+          {
+            "date": "2026-11-13",
+            "actual": 158,
+            "predicted": 173.8,
+            "error": -15.8
+          },
+          {
+            "date": "2026-11-14",
+            "actual": 174,
+            "predicted": 173.7,
+            "error": 0.3
+          },
+          {
+            "date": "2026-11-15",
+            "actual": 188,
+            "predicted": 175.9,
+            "error": 12.1
+          },
+          {
+            "date": "2026-11-16",
+            "actual": 182,
+            "predicted": 162.4,
+            "error": 19.6
+          },
+          {
+            "date": "2026-11-17",
+            "actual": 186,
+            "predicted": 173.8,
+            "error": 12.2
+          },
+          {
+            "date": "2026-11-18",
+            "actual": 173,
+            "predicted": 167.0,
+            "error": 6.0
+          },
+          {
+            "date": "2026-11-19",
+            "actual": 144,
+            "predicted": 149.3,
+            "error": -5.3
+          },
+          {
+            "date": "2026-11-20",
+            "actual": 178,
+            "predicted": 170.6,
+            "error": 7.4
+          },
+          {
+            "date": "2026-11-21",
+            "actual": 182,
+            "predicted": 170.7,
+            "error": 11.3
+          },
+          {
+            "date": "2026-11-22",
+            "actual": 178,
+            "predicted": 173.0,
+            "error": 5.0
+          }
+        ],
+        "trend": {
+          "direction": "decreasing",
+          "ols_slope_orders_per_day": -0.486,
+          "first_7d_avg": 198.1,
+          "last_7d_avg": 174.7,
+          "first_to_last_7d_pct": -11.82
+        },
+        "forecast_start": "2026-11-23",
+        "forecast_end": "2026-12-20",
+        "forecast_28d_total": 4869.0,
+        "forecast_daily_avg": 173.9,
+        "forecast_28d_lower_90": 3979.0,
+        "forecast_28d_upper_90": 5758.0,
+        "historical_daily": [
+          {
+            "date": "2026-09-28",
+            "orders": 203
+          },
+          {
+            "date": "2026-09-29",
+            "orders": 170
+          },
+          {
+            "date": "2026-09-30",
+            "orders": 230
+          },
+          {
+            "date": "2026-10-01",
+            "orders": 186
+          },
+          {
+            "date": "2026-10-02",
+            "orders": 196
+          },
+          {
+            "date": "2026-10-03",
+            "orders": 189
+          },
+          {
+            "date": "2026-10-04",
+            "orders": 213
+          },
+          {
+            "date": "2026-10-05",
+            "orders": 201
+          },
+          {
+            "date": "2026-10-06",
+            "orders": 177
+          },
+          {
+            "date": "2026-10-07",
+            "orders": 178
+          },
+          {
+            "date": "2026-10-08",
+            "orders": 195
+          },
+          {
+            "date": "2026-10-09",
+            "orders": 190
+          },
+          {
+            "date": "2026-10-10",
+            "orders": 197
+          },
+          {
+            "date": "2026-10-11",
+            "orders": 164
+          },
+          {
+            "date": "2026-10-12",
+            "orders": 170
+          },
+          {
+            "date": "2026-10-13",
+            "orders": 213
+          },
+          {
+            "date": "2026-10-14",
+            "orders": 173
+          },
+          {
+            "date": "2026-10-15",
+            "orders": 189
+          },
+          {
+            "date": "2026-10-16",
+            "orders": 181
+          },
+          {
+            "date": "2026-10-17",
+            "orders": 205
+          },
+          {
+            "date": "2026-10-18",
+            "orders": 185
+          },
+          {
+            "date": "2026-10-19",
+            "orders": 170
+          },
+          {
+            "date": "2026-10-20",
+            "orders": 175
+          },
+          {
+            "date": "2026-10-21",
+            "orders": 198
+          },
+          {
+            "date": "2026-10-22",
+            "orders": 163
+          },
+          {
+            "date": "2026-10-23",
+            "orders": 175
+          },
+          {
+            "date": "2026-10-24",
+            "orders": 156
+          },
+          {
+            "date": "2026-10-25",
+            "orders": 184
+          },
+          {
+            "date": "2026-10-26",
+            "orders": 179
+          },
+          {
+            "date": "2026-10-27",
+            "orders": 172
+          },
+          {
+            "date": "2026-10-28",
+            "orders": 178
+          },
+          {
+            "date": "2026-10-29",
+            "orders": 166
+          },
+          {
+            "date": "2026-10-30",
+            "orders": 184
+          },
+          {
+            "date": "2026-10-31",
+            "orders": 184
+          },
+          {
+            "date": "2026-11-01",
+            "orders": 167
+          },
+          {
+            "date": "2026-11-02",
+            "orders": 166
+          },
+          {
+            "date": "2026-11-03",
+            "orders": 193
+          },
+          {
+            "date": "2026-11-04",
+            "orders": 169
+          },
+          {
+            "date": "2026-11-05",
+            "orders": 144
+          },
+          {
+            "date": "2026-11-06",
+            "orders": 176
+          },
+          {
+            "date": "2026-11-07",
+            "orders": 179
+          },
+          {
+            "date": "2026-11-08",
+            "orders": 190
+          },
+          {
+            "date": "2026-11-09",
+            "orders": 145
+          },
+          {
+            "date": "2026-11-10",
+            "orders": 166
+          },
+          {
+            "date": "2026-11-11",
+            "orders": 172
+          },
+          {
+            "date": "2026-11-12",
+            "orders": 171
+          },
+          {
+            "date": "2026-11-13",
+            "orders": 158
+          },
+          {
+            "date": "2026-11-14",
+            "orders": 174
+          },
+          {
+            "date": "2026-11-15",
+            "orders": 188
+          },
+          {
+            "date": "2026-11-16",
+            "orders": 182
+          },
+          {
+            "date": "2026-11-17",
+            "orders": 186
+          },
+          {
+            "date": "2026-11-18",
+            "orders": 173
+          },
+          {
+            "date": "2026-11-19",
+            "orders": 144
+          },
+          {
+            "date": "2026-11-20",
+            "orders": 178
+          },
+          {
+            "date": "2026-11-21",
+            "orders": 182
+          },
+          {
+            "date": "2026-11-22",
+            "orders": 178
+          }
+        ],
+        "daily_forecast": [
+          {
+            "date": "2026-11-23",
+            "predicted_orders": 169.0,
+            "lower_90": 137.3,
+            "upper_90": 200.8
+          },
+          {
+            "date": "2026-11-24",
+            "predicted_orders": 175.5,
+            "lower_90": 143.7,
+            "upper_90": 207.2
+          },
+          {
+            "date": "2026-11-25",
+            "predicted_orders": 176.1,
+            "lower_90": 144.3,
+            "upper_90": 207.8
+          },
+          {
+            "date": "2026-11-26",
+            "predicted_orders": 158.8,
+            "lower_90": 127.0,
+            "upper_90": 190.5
+          },
+          {
+            "date": "2026-11-27",
+            "predicted_orders": 174.1,
+            "lower_90": 142.4,
+            "upper_90": 205.9
+          },
+          {
+            "date": "2026-11-28",
+            "predicted_orders": 178.2,
+            "lower_90": 146.4,
+            "upper_90": 209.9
+          },
+          {
+            "date": "2026-11-29",
+            "predicted_orders": 181.6,
+            "lower_90": 149.9,
+            "upper_90": 213.4
+          },
+          {
+            "date": "2026-11-30",
+            "predicted_orders": 169.6,
+            "lower_90": 137.8,
+            "upper_90": 201.3
+          },
+          {
+            "date": "2026-12-01",
+            "predicted_orders": 175.9,
+            "lower_90": 144.2,
+            "upper_90": 207.7
+          },
+          {
+            "date": "2026-12-02",
+            "predicted_orders": 176.5,
+            "lower_90": 144.8,
+            "upper_90": 208.3
+          },
+          {
+            "date": "2026-12-03",
+            "predicted_orders": 159.2,
+            "lower_90": 127.5,
+            "upper_90": 191.0
+          },
+          {
+            "date": "2026-12-04",
+            "predicted_orders": 174.6,
+            "lower_90": 142.8,
+            "upper_90": 206.3
+          },
+          {
+            "date": "2026-12-05",
+            "predicted_orders": 178.6,
+            "lower_90": 146.8,
+            "upper_90": 210.3
+          },
+          {
+            "date": "2026-12-06",
+            "predicted_orders": 182.0,
+            "lower_90": 150.3,
+            "upper_90": 213.8
+          },
+          {
+            "date": "2026-12-07",
+            "predicted_orders": 169.9,
+            "lower_90": 138.2,
+            "upper_90": 201.7
+          },
+          {
+            "date": "2026-12-08",
+            "predicted_orders": 176.3,
+            "lower_90": 144.5,
+            "upper_90": 208.1
+          },
+          {
+            "date": "2026-12-09",
+            "predicted_orders": 176.9,
+            "lower_90": 145.1,
+            "upper_90": 208.6
+          },
+          {
+            "date": "2026-12-10",
+            "predicted_orders": 159.5,
+            "lower_90": 127.8,
+            "upper_90": 191.3
+          },
+          {
+            "date": "2026-12-11",
+            "predicted_orders": 174.9,
+            "lower_90": 143.1,
+            "upper_90": 206.6
+          },
+          {
+            "date": "2026-12-12",
+            "predicted_orders": 178.9,
+            "lower_90": 147.1,
+            "upper_90": 210.6
+          },
+          {
+            "date": "2026-12-13",
+            "predicted_orders": 182.3,
+            "lower_90": 150.5,
+            "upper_90": 214.1
+          },
+          {
+            "date": "2026-12-14",
+            "predicted_orders": 170.2,
+            "lower_90": 138.4,
+            "upper_90": 201.9
+          },
+          {
+            "date": "2026-12-15",
+            "predicted_orders": 176.5,
+            "lower_90": 144.8,
+            "upper_90": 208.3
+          },
+          {
+            "date": "2026-12-16",
+            "predicted_orders": 177.1,
+            "lower_90": 145.3,
+            "upper_90": 208.9
+          },
+          {
+            "date": "2026-12-17",
+            "predicted_orders": 159.7,
+            "lower_90": 128.0,
+            "upper_90": 191.5
+          },
+          {
+            "date": "2026-12-18",
+            "predicted_orders": 175.1,
+            "lower_90": 143.3,
+            "upper_90": 206.8
+          },
+          {
+            "date": "2026-12-19",
+            "predicted_orders": 179.1,
+            "lower_90": 147.3,
+            "upper_90": 210.8
+          },
+          {
+            "date": "2026-12-20",
+            "predicted_orders": 182.5,
+            "lower_90": 150.7,
+            "upper_90": 214.3
+          }
+        ],
+        "limitations": "Chronological holdout covers 14 days from a 56-day post-launch series (8 weeks). Assumes stable pricing, free-delivery policy, and store hours; cannot foresee promotions, holidays, or weather shocks. SARIMA is executed automatically when statsmodels is installed locally."
+      },
+      "Gurugram": {
+        "supported": true,
+        "validation_method": "Chronological time-based holdout (train: 42 days [2026-09-28..2026-11-08], test: 14 days [2026-11-09..2026-11-22]) \u2014 NO random split",
+        "history_start": "2026-09-28",
+        "history_end": "2026-11-22",
+        "history_days": 56,
+        "history_total_orders": 5239,
+        "avg_daily_actual": 93.6,
+        "selected_model": "Exponential Smoothing (SES)",
+        "selected_model_mae": 5.21,
+        "selected_model_rmse": 6.71,
+        "selected_model_mape_pct": 5.77,
+        "models_compared": [
+          {
+            "model": "Exponential Smoothing (SES)",
+            "params": {
+              "alpha": 0.3
+            },
+            "mae": 5.21,
+            "rmse": 6.71,
+            "mape_pct": 5.77
+          },
+          {
+            "model": "Moving Average (7-day)",
+            "params": {
+              "window": 7
+            },
+            "mae": 5.48,
+            "rmse": 6.97,
+            "mape_pct": 6.2
+          },
+          {
+            "model": "Holt-Winters Seasonal ETS",
+            "params": {
+              "alpha": 0.15,
+              "beta": 0.12,
+              "gamma": 0.3
+            },
+            "mae": 5.92,
+            "rmse": 7.64,
+            "mape_pct": 6.43
+          },
+          {
+            "model": "Seasonal OLS Trend x DOW",
+            "params": {
+              "slope_train": -0.053
+            },
+            "mae": 6.48,
+            "rmse": 8.21,
+            "mape_pct": 7.24
+          }
+        ],
+        "backtest_actual_vs_predicted": [
+          {
+            "date": "2026-11-09",
+            "actual": 104,
+            "predicted": 91.1,
+            "error": 12.9
+          },
+          {
+            "date": "2026-11-10",
+            "actual": 93,
+            "predicted": 91.1,
+            "error": 1.9
+          },
+          {
+            "date": "2026-11-11",
+            "actual": 91,
+            "predicted": 91.1,
+            "error": -0.1
+          },
+          {
+            "date": "2026-11-12",
+            "actual": 94,
+            "predicted": 91.1,
+            "error": 2.9
+          },
+          {
+            "date": "2026-11-13",
+            "actual": 91,
+            "predicted": 91.1,
+            "error": -0.1
+          },
+          {
+            "date": "2026-11-14",
+            "actual": 99,
+            "predicted": 91.1,
+            "error": 7.9
+          },
+          {
+            "date": "2026-11-15",
+            "actual": 90,
+            "predicted": 91.1,
+            "error": -1.1
+          },
+          {
+            "date": "2026-11-16",
+            "actual": 92,
+            "predicted": 91.1,
+            "error": 0.9
+          },
+          {
+            "date": "2026-11-17",
+            "actual": 79,
+            "predicted": 91.1,
+            "error": -12.1
+          },
+          {
+            "date": "2026-11-18",
+            "actual": 97,
+            "predicted": 91.1,
+            "error": 5.9
+          },
+          {
+            "date": "2026-11-19",
+            "actual": 88,
+            "predicted": 91.1,
+            "error": -3.1
+          },
+          {
+            "date": "2026-11-20",
+            "actual": 98,
+            "predicted": 91.1,
+            "error": 6.9
+          },
+          {
+            "date": "2026-11-21",
+            "actual": 82,
+            "predicted": 91.1,
+            "error": -9.1
+          },
+          {
+            "date": "2026-11-22",
+            "actual": 83,
+            "predicted": 91.1,
+            "error": -8.1
+          }
+        ],
+        "trend": {
+          "direction": "stable/flat",
+          "ols_slope_orders_per_day": -0.091,
+          "first_7d_avg": 91.7,
+          "last_7d_avg": 88.4,
+          "first_to_last_7d_pct": -3.58
+        },
+        "forecast_start": "2026-11-23",
+        "forecast_end": "2026-12-20",
+        "forecast_28d_total": 2486.0,
+        "forecast_daily_avg": 88.8,
+        "forecast_28d_lower_90": 2111.0,
+        "forecast_28d_upper_90": 2862.0,
+        "historical_daily": [
+          {
+            "date": "2026-09-28",
+            "orders": 80
+          },
+          {
+            "date": "2026-09-29",
+            "orders": 89
+          },
+          {
+            "date": "2026-09-30",
+            "orders": 99
+          },
+          {
+            "date": "2026-10-01",
+            "orders": 91
+          },
+          {
+            "date": "2026-10-02",
+            "orders": 90
+          },
+          {
+            "date": "2026-10-03",
+            "orders": 92
+          },
+          {
+            "date": "2026-10-04",
+            "orders": 101
+          },
+          {
+            "date": "2026-10-05",
+            "orders": 100
+          },
+          {
+            "date": "2026-10-06",
+            "orders": 103
+          },
+          {
+            "date": "2026-10-07",
+            "orders": 87
+          },
+          {
+            "date": "2026-10-08",
+            "orders": 92
+          },
+          {
+            "date": "2026-10-09",
+            "orders": 104
+          },
+          {
+            "date": "2026-10-10",
+            "orders": 99
+          },
+          {
+            "date": "2026-10-11",
+            "orders": 102
+          },
+          {
+            "date": "2026-10-12",
+            "orders": 90
+          },
+          {
+            "date": "2026-10-13",
+            "orders": 99
+          },
+          {
+            "date": "2026-10-14",
+            "orders": 101
+          },
+          {
+            "date": "2026-10-15",
+            "orders": 102
+          },
+          {
+            "date": "2026-10-16",
+            "orders": 102
+          },
+          {
+            "date": "2026-10-17",
+            "orders": 95
+          },
+          {
+            "date": "2026-10-18",
+            "orders": 97
+          },
+          {
+            "date": "2026-10-19",
+            "orders": 77
+          },
+          {
+            "date": "2026-10-20",
+            "orders": 101
+          },
+          {
+            "date": "2026-10-21",
+            "orders": 94
+          },
+          {
+            "date": "2026-10-22",
+            "orders": 98
+          },
+          {
+            "date": "2026-10-23",
+            "orders": 98
+          },
+          {
+            "date": "2026-10-24",
+            "orders": 91
+          },
+          {
+            "date": "2026-10-25",
+            "orders": 98
+          },
+          {
+            "date": "2026-10-26",
+            "orders": 77
+          },
+          {
+            "date": "2026-10-27",
+            "orders": 99
+          },
+          {
+            "date": "2026-10-28",
+            "orders": 90
+          },
+          {
+            "date": "2026-10-29",
+            "orders": 80
+          },
+          {
+            "date": "2026-10-30",
+            "orders": 98
+          },
+          {
+            "date": "2026-10-31",
+            "orders": 97
+          },
+          {
+            "date": "2026-11-01",
+            "orders": 91
+          },
+          {
+            "date": "2026-11-02",
+            "orders": 100
+          },
+          {
+            "date": "2026-11-03",
+            "orders": 84
+          },
+          {
+            "date": "2026-11-04",
+            "orders": 96
+          },
+          {
+            "date": "2026-11-05",
+            "orders": 105
+          },
+          {
+            "date": "2026-11-06",
+            "orders": 92
+          },
+          {
+            "date": "2026-11-07",
+            "orders": 96
+          },
+          {
+            "date": "2026-11-08",
+            "orders": 81
+          },
+          {
+            "date": "2026-11-09",
+            "orders": 104
+          },
+          {
+            "date": "2026-11-10",
+            "orders": 93
+          },
+          {
+            "date": "2026-11-11",
+            "orders": 91
+          },
+          {
+            "date": "2026-11-12",
+            "orders": 94
+          },
+          {
+            "date": "2026-11-13",
+            "orders": 91
+          },
+          {
+            "date": "2026-11-14",
+            "orders": 99
+          },
+          {
+            "date": "2026-11-15",
+            "orders": 90
+          },
+          {
+            "date": "2026-11-16",
+            "orders": 92
+          },
+          {
+            "date": "2026-11-17",
+            "orders": 79
+          },
+          {
+            "date": "2026-11-18",
+            "orders": 97
+          },
+          {
+            "date": "2026-11-19",
+            "orders": 88
+          },
+          {
+            "date": "2026-11-20",
+            "orders": 98
+          },
+          {
+            "date": "2026-11-21",
+            "orders": 82
+          },
+          {
+            "date": "2026-11-22",
+            "orders": 83
+          }
+        ],
+        "daily_forecast": [
+          {
+            "date": "2026-11-23",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-11-24",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-11-25",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-11-26",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-11-27",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-11-28",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-11-29",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-11-30",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-01",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-02",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-03",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-04",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-05",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-06",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-07",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-08",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-09",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-10",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-11",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-12",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-13",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-14",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-15",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-16",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-17",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-18",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-19",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          },
+          {
+            "date": "2026-12-20",
+            "predicted_orders": 88.8,
+            "lower_90": 75.4,
+            "upper_90": 102.2
+          }
+        ],
+        "limitations": "Chronological holdout covers 14 days from a 56-day post-launch series (8 weeks). Assumes stable pricing, free-delivery policy, and store hours; cannot foresee promotions, holidays, or weather shocks. SARIMA is executed automatically when statsmodels is installed locally."
+      },
+      "Hyderabad": {
+        "supported": true,
+        "validation_method": "Chronological time-based holdout (train: 42 days [2026-09-28..2026-11-08], test: 14 days [2026-11-09..2026-11-22]) \u2014 NO random split",
+        "history_start": "2026-09-28",
+        "history_end": "2026-11-22",
+        "history_days": 56,
+        "history_total_orders": 5061,
+        "avg_daily_actual": 90.4,
+        "selected_model": "Seasonal OLS Trend x DOW",
+        "selected_model_mae": 5.99,
+        "selected_model_rmse": 7.42,
+        "selected_model_mape_pct": 6.79,
+        "models_compared": [
+          {
+            "model": "Seasonal OLS Trend x DOW",
+            "params": {
+              "slope_train": -0.298
+            },
+            "mae": 5.99,
+            "rmse": 7.42,
+            "mape_pct": 6.79
+          },
+          {
+            "model": "Holt-Winters Seasonal ETS",
+            "params": {
+              "alpha": 0.15,
+              "beta": 0.12,
+              "gamma": 0.3
+            },
+            "mae": 6.61,
+            "rmse": 7.53,
+            "mape_pct": 7.95
+          },
+          {
+            "model": "Exponential Smoothing (SES)",
+            "params": {
+              "alpha": 0.2
+            },
+            "mae": 7.57,
+            "rmse": 8.78,
+            "mape_pct": 9.2
+          },
+          {
+            "model": "Moving Average (7-day)",
+            "params": {
+              "window": 7
+            },
+            "mae": 7.69,
+            "rmse": 9.09,
+            "mape_pct": 9.44
+          }
+        ],
+        "backtest_actual_vs_predicted": [
+          {
+            "date": "2026-11-09",
+            "actual": 100,
+            "predicted": 84.6,
+            "error": 15.4
+          },
+          {
+            "date": "2026-11-10",
+            "actual": 74,
+            "predicted": 79.9,
+            "error": -5.9
+          },
+          {
+            "date": "2026-11-11",
+            "actual": 92,
+            "predicted": 96.8,
+            "error": -4.8
+          },
+          {
+            "date": "2026-11-12",
+            "actual": 94,
+            "predicted": 83.8,
+            "error": 10.2
+          },
+          {
+            "date": "2026-11-13",
+            "actual": 85,
+            "predicted": 82.5,
+            "error": 2.5
+          },
+          {
+            "date": "2026-11-14",
+            "actual": 86,
+            "predicted": 80.7,
+            "error": 5.3
+          },
+          {
+            "date": "2026-11-15",
+            "actual": 92,
+            "predicted": 82.9,
+            "error": 9.1
+          },
+          {
+            "date": "2026-11-16",
+            "actual": 83,
+            "predicted": 82.6,
+            "error": 0.4
+          },
+          {
+            "date": "2026-11-17",
+            "actual": 80,
+            "predicted": 78.0,
+            "error": 2.0
+          },
+          {
+            "date": "2026-11-18",
+            "actual": 96,
+            "predicted": 94.4,
+            "error": 1.6
+          },
+          {
+            "date": "2026-11-19",
+            "actual": 84,
+            "predicted": 81.7,
+            "error": 2.3
+          },
+          {
+            "date": "2026-11-20",
+            "actual": 73,
+            "predicted": 80.5,
+            "error": -7.5
+          },
+          {
+            "date": "2026-11-21",
+            "actual": 75,
+            "predicted": 78.7,
+            "error": -3.7
+          },
+          {
+            "date": "2026-11-22",
+            "actual": 94,
+            "predicted": 80.8,
+            "error": 13.2
+          }
+        ],
+        "trend": {
+          "direction": "stable/flat",
+          "ols_slope_orders_per_day": -0.245,
+          "first_7d_avg": 99.6,
+          "last_7d_avg": 83.6,
+          "first_to_last_7d_pct": -16.07
+        },
+        "forecast_start": "2026-11-23",
+        "forecast_end": "2026-12-20",
+        "forecast_28d_total": 2243.0,
+        "forecast_daily_avg": 80.1,
+        "forecast_28d_lower_90": 1815.0,
+        "forecast_28d_upper_90": 2670.0,
+        "historical_daily": [
+          {
+            "date": "2026-09-28",
+            "orders": 108
+          },
+          {
+            "date": "2026-09-29",
+            "orders": 86
+          },
+          {
+            "date": "2026-09-30",
+            "orders": 122
+          },
+          {
+            "date": "2026-10-01",
+            "orders": 96
+          },
+          {
+            "date": "2026-10-02",
+            "orders": 84
+          },
+          {
+            "date": "2026-10-03",
+            "orders": 91
+          },
+          {
+            "date": "2026-10-04",
+            "orders": 110
+          },
+          {
+            "date": "2026-10-05",
+            "orders": 79
+          },
+          {
+            "date": "2026-10-06",
+            "orders": 88
+          },
+          {
+            "date": "2026-10-07",
+            "orders": 110
+          },
+          {
+            "date": "2026-10-08",
+            "orders": 78
+          },
+          {
+            "date": "2026-10-09",
+            "orders": 89
+          },
+          {
+            "date": "2026-10-10",
+            "orders": 120
+          },
+          {
+            "date": "2026-10-11",
+            "orders": 85
+          },
+          {
+            "date": "2026-10-12",
+            "orders": 94
+          },
+          {
+            "date": "2026-10-13",
+            "orders": 84
+          },
+          {
+            "date": "2026-10-14",
+            "orders": 114
+          },
+          {
+            "date": "2026-10-15",
+            "orders": 92
+          },
+          {
+            "date": "2026-10-16",
+            "orders": 99
+          },
+          {
+            "date": "2026-10-17",
+            "orders": 79
+          },
+          {
+            "date": "2026-10-18",
+            "orders": 94
+          },
+          {
+            "date": "2026-10-19",
+            "orders": 93
+          },
+          {
+            "date": "2026-10-20",
+            "orders": 91
+          },
+          {
+            "date": "2026-10-21",
+            "orders": 88
+          },
+          {
+            "date": "2026-10-22",
+            "orders": 97
+          },
+          {
+            "date": "2026-10-23",
+            "orders": 90
+          },
+          {
+            "date": "2026-10-24",
+            "orders": 74
+          },
+          {
+            "date": "2026-10-25",
+            "orders": 75
+          },
+          {
+            "date": "2026-10-26",
+            "orders": 79
+          },
+          {
+            "date": "2026-10-27",
+            "orders": 89
+          },
+          {
+            "date": "2026-10-28",
+            "orders": 114
+          },
+          {
+            "date": "2026-10-29",
+            "orders": 83
+          },
+          {
+            "date": "2026-10-30",
+            "orders": 87
+          },
+          {
+            "date": "2026-10-31",
+            "orders": 74
+          },
+          {
+            "date": "2026-11-01",
+            "orders": 88
+          },
+          {
+            "date": "2026-11-02",
+            "orders": 98
+          },
+          {
+            "date": "2026-11-03",
+            "orders": 82
+          },
+          {
+            "date": "2026-11-04",
+            "orders": 84
+          },
+          {
+            "date": "2026-11-05",
+            "orders": 99
+          },
+          {
+            "date": "2026-11-06",
+            "orders": 88
+          },
+          {
+            "date": "2026-11-07",
+            "orders": 89
+          },
+          {
+            "date": "2026-11-08",
+            "orders": 89
+          },
+          {
+            "date": "2026-11-09",
+            "orders": 100
+          },
+          {
+            "date": "2026-11-10",
+            "orders": 74
+          },
+          {
+            "date": "2026-11-11",
+            "orders": 92
+          },
+          {
+            "date": "2026-11-12",
+            "orders": 94
+          },
+          {
+            "date": "2026-11-13",
+            "orders": 85
+          },
+          {
+            "date": "2026-11-14",
+            "orders": 86
+          },
+          {
+            "date": "2026-11-15",
+            "orders": 92
+          },
+          {
+            "date": "2026-11-16",
+            "orders": 83
+          },
+          {
+            "date": "2026-11-17",
+            "orders": 80
+          },
+          {
+            "date": "2026-11-18",
+            "orders": 96
+          },
+          {
+            "date": "2026-11-19",
+            "orders": 84
+          },
+          {
+            "date": "2026-11-20",
+            "orders": 73
+          },
+          {
+            "date": "2026-11-21",
+            "orders": 75
+          },
+          {
+            "date": "2026-11-22",
+            "orders": 94
+          }
+        ],
+        "daily_forecast": [
+          {
+            "date": "2026-11-23",
+            "predicted_orders": 84.1,
+            "lower_90": 68.8,
+            "upper_90": 99.3
+          },
+          {
+            "date": "2026-11-24",
+            "predicted_orders": 77.1,
+            "lower_90": 61.8,
+            "upper_90": 92.4
+          },
+          {
+            "date": "2026-11-25",
+            "predicted_orders": 93.6,
+            "lower_90": 78.3,
+            "upper_90": 108.9
+          },
+          {
+            "date": "2026-11-26",
+            "predicted_orders": 82.8,
+            "lower_90": 67.6,
+            "upper_90": 98.1
+          },
+          {
+            "date": "2026-11-27",
+            "predicted_orders": 79.4,
+            "lower_90": 64.2,
+            "upper_90": 94.7
+          },
+          {
+            "date": "2026-11-28",
+            "predicted_orders": 78.5,
+            "lower_90": 63.2,
+            "upper_90": 93.8
+          },
+          {
+            "date": "2026-11-29",
+            "predicted_orders": 83.1,
+            "lower_90": 67.9,
+            "upper_90": 98.4
+          },
+          {
+            "date": "2026-11-30",
+            "predicted_orders": 82.3,
+            "lower_90": 67.1,
+            "upper_90": 97.6
+          },
+          {
+            "date": "2026-12-01",
+            "predicted_orders": 75.5,
+            "lower_90": 60.3,
+            "upper_90": 90.8
+          },
+          {
+            "date": "2026-12-02",
+            "predicted_orders": 91.7,
+            "lower_90": 76.4,
+            "upper_90": 106.9
+          },
+          {
+            "date": "2026-12-03",
+            "predicted_orders": 81.1,
+            "lower_90": 65.8,
+            "upper_90": 96.4
+          },
+          {
+            "date": "2026-12-04",
+            "predicted_orders": 77.8,
+            "lower_90": 62.5,
+            "upper_90": 93.1
+          },
+          {
+            "date": "2026-12-05",
+            "predicted_orders": 76.9,
+            "lower_90": 61.6,
+            "upper_90": 92.1
+          },
+          {
+            "date": "2026-12-06",
+            "predicted_orders": 81.4,
+            "lower_90": 66.1,
+            "upper_90": 96.7
+          },
+          {
+            "date": "2026-12-07",
+            "predicted_orders": 80.6,
+            "lower_90": 65.4,
+            "upper_90": 95.9
+          },
+          {
+            "date": "2026-12-08",
+            "predicted_orders": 73.9,
+            "lower_90": 58.7,
+            "upper_90": 89.2
+          },
+          {
+            "date": "2026-12-09",
+            "predicted_orders": 89.7,
+            "lower_90": 74.5,
+            "upper_90": 105.0
+          },
+          {
+            "date": "2026-12-10",
+            "predicted_orders": 79.4,
+            "lower_90": 64.1,
+            "upper_90": 94.7
+          },
+          {
+            "date": "2026-12-11",
+            "predicted_orders": 76.1,
+            "lower_90": 60.9,
+            "upper_90": 91.4
+          },
+          {
+            "date": "2026-12-12",
+            "predicted_orders": 75.2,
+            "lower_90": 60.0,
+            "upper_90": 90.5
+          },
+          {
+            "date": "2026-12-13",
+            "predicted_orders": 79.7,
+            "lower_90": 64.4,
+            "upper_90": 94.9
+          },
+          {
+            "date": "2026-12-14",
+            "predicted_orders": 78.9,
+            "lower_90": 63.6,
+            "upper_90": 94.2
+          },
+          {
+            "date": "2026-12-15",
+            "predicted_orders": 72.4,
+            "lower_90": 57.1,
+            "upper_90": 87.6
+          },
+          {
+            "date": "2026-12-16",
+            "predicted_orders": 87.8,
+            "lower_90": 72.5,
+            "upper_90": 103.1
+          },
+          {
+            "date": "2026-12-17",
+            "predicted_orders": 77.7,
+            "lower_90": 62.4,
+            "upper_90": 92.9
+          },
+          {
+            "date": "2026-12-18",
+            "predicted_orders": 74.5,
+            "lower_90": 59.2,
+            "upper_90": 89.8
+          },
+          {
+            "date": "2026-12-19",
+            "predicted_orders": 73.6,
+            "lower_90": 58.3,
+            "upper_90": 88.9
+          },
+          {
+            "date": "2026-12-20",
+            "predicted_orders": 77.9,
+            "lower_90": 62.7,
+            "upper_90": 93.2
+          }
+        ],
+        "limitations": "Chronological holdout covers 14 days from a 56-day post-launch series (8 weeks). Assumes stable pricing, free-delivery policy, and store hours; cannot foresee promotions, holidays, or weather shocks. SARIMA is executed automatically when statsmodels is installed locally."
+      },
+      "Mumbai": {
+        "supported": true,
+        "validation_method": "Chronological time-based holdout (train: 42 days [2026-09-28..2026-11-08], test: 14 days [2026-11-09..2026-11-22]) \u2014 NO random split",
+        "history_start": "2026-09-28",
+        "history_end": "2026-11-22",
+        "history_days": 56,
+        "history_total_orders": 8973,
+        "avg_daily_actual": 160.2,
+        "selected_model": "Exponential Smoothing (SES)",
+        "selected_model_mae": 14.93,
+        "selected_model_rmse": 18.35,
+        "selected_model_mape_pct": 9.91,
+        "models_compared": [
+          {
+            "model": "Exponential Smoothing (SES)",
+            "params": {
+              "alpha": 0.4
+            },
+            "mae": 14.93,
+            "rmse": 18.35,
+            "mape_pct": 9.91
+          },
+          {
+            "model": "Moving Average (7-day)",
+            "params": {
+              "window": 7
+            },
+            "mae": 14.93,
+            "rmse": 18.63,
+            "mape_pct": 10.02
+          },
+          {
+            "model": "Holt-Winters Seasonal ETS",
+            "params": {
+              "alpha": 0.15,
+              "beta": 0.12,
+              "gamma": 0.5
+            },
+            "mae": 14.37,
+            "rmse": 19.09,
+            "mape_pct": 9.83
+          },
+          {
+            "model": "Seasonal OLS Trend x DOW",
+            "params": {
+              "slope_train": -0.382
+            },
+            "mae": 17.29,
+            "rmse": 20.9,
+            "mape_pct": 10.83
+          }
+        ],
+        "backtest_actual_vs_predicted": [
+          {
+            "date": "2026-11-09",
+            "actual": 160,
+            "predicted": 160.7,
+            "error": -0.7
+          },
+          {
+            "date": "2026-11-10",
+            "actual": 189,
+            "predicted": 160.7,
+            "error": 28.3
+          },
+          {
+            "date": "2026-11-11",
+            "actual": 149,
+            "predicted": 160.7,
+            "error": -11.7
+          },
+          {
+            "date": "2026-11-12",
+            "actual": 151,
+            "predicted": 160.7,
+            "error": -9.7
+          },
+          {
+            "date": "2026-11-13",
+            "actual": 171,
+            "predicted": 160.7,
+            "error": 10.3
+          },
+          {
+            "date": "2026-11-14",
+            "actual": 165,
+            "predicted": 160.7,
+            "error": 4.3
+          },
+          {
+            "date": "2026-11-15",
+            "actual": 123,
+            "predicted": 160.7,
+            "error": -37.7
+          },
+          {
+            "date": "2026-11-16",
+            "actual": 142,
+            "predicted": 160.7,
+            "error": -18.7
+          },
+          {
+            "date": "2026-11-17",
+            "actual": 171,
+            "predicted": 160.7,
+            "error": 10.3
+          },
+          {
+            "date": "2026-11-18",
+            "actual": 185,
+            "predicted": 160.7,
+            "error": 24.3
+          },
+          {
+            "date": "2026-11-19",
+            "actual": 131,
+            "predicted": 160.7,
+            "error": -29.7
+          },
+          {
+            "date": "2026-11-20",
+            "actual": 167,
+            "predicted": 160.7,
+            "error": 6.3
+          },
+          {
+            "date": "2026-11-21",
+            "actual": 166,
+            "predicted": 160.7,
+            "error": 5.3
+          },
+          {
+            "date": "2026-11-22",
+            "actual": 149,
+            "predicted": 160.7,
+            "error": -11.7
+          }
+        ],
+        "trend": {
+          "direction": "stable/flat",
+          "ols_slope_orders_per_day": -0.217,
+          "first_7d_avg": 174.3,
+          "last_7d_avg": 158.7,
+          "first_to_last_7d_pct": -8.93
+        },
+        "forecast_start": "2026-11-23",
+        "forecast_end": "2026-12-20",
+        "forecast_28d_total": 4396.0,
+        "forecast_daily_avg": 157.0,
+        "forecast_28d_lower_90": 3550.0,
+        "forecast_28d_upper_90": 5242.0,
+        "historical_daily": [
+          {
+            "date": "2026-09-28",
+            "orders": 190
+          },
+          {
+            "date": "2026-09-29",
+            "orders": 191
+          },
+          {
+            "date": "2026-09-30",
+            "orders": 184
+          },
+          {
+            "date": "2026-10-01",
+            "orders": 186
+          },
+          {
+            "date": "2026-10-02",
+            "orders": 156
+          },
+          {
+            "date": "2026-10-03",
+            "orders": 151
+          },
+          {
+            "date": "2026-10-04",
+            "orders": 162
+          },
+          {
+            "date": "2026-10-05",
+            "orders": 156
+          },
+          {
+            "date": "2026-10-06",
+            "orders": 166
+          },
+          {
+            "date": "2026-10-07",
+            "orders": 139
+          },
+          {
+            "date": "2026-10-08",
+            "orders": 155
+          },
+          {
+            "date": "2026-10-09",
+            "orders": 168
+          },
+          {
+            "date": "2026-10-10",
+            "orders": 171
+          },
+          {
+            "date": "2026-10-11",
+            "orders": 173
+          },
+          {
+            "date": "2026-10-12",
+            "orders": 164
+          },
+          {
+            "date": "2026-10-13",
+            "orders": 168
+          },
+          {
+            "date": "2026-10-14",
+            "orders": 144
+          },
+          {
+            "date": "2026-10-15",
+            "orders": 168
+          },
+          {
+            "date": "2026-10-16",
+            "orders": 164
+          },
+          {
+            "date": "2026-10-17",
+            "orders": 153
+          },
+          {
+            "date": "2026-10-18",
+            "orders": 172
+          },
+          {
+            "date": "2026-10-19",
+            "orders": 150
+          },
+          {
+            "date": "2026-10-20",
+            "orders": 154
+          },
+          {
+            "date": "2026-10-21",
+            "orders": 147
+          },
+          {
+            "date": "2026-10-22",
+            "orders": 138
+          },
+          {
+            "date": "2026-10-23",
+            "orders": 158
+          },
+          {
+            "date": "2026-10-24",
+            "orders": 151
+          },
+          {
+            "date": "2026-10-25",
+            "orders": 176
+          },
+          {
+            "date": "2026-10-26",
+            "orders": 145
+          },
+          {
+            "date": "2026-10-27",
+            "orders": 162
+          },
+          {
+            "date": "2026-10-28",
+            "orders": 161
+          },
+          {
+            "date": "2026-10-29",
+            "orders": 142
+          },
+          {
+            "date": "2026-10-30",
+            "orders": 152
+          },
+          {
+            "date": "2026-10-31",
+            "orders": 139
+          },
+          {
+            "date": "2026-11-01",
+            "orders": 161
+          },
+          {
+            "date": "2026-11-02",
+            "orders": 157
+          },
+          {
+            "date": "2026-11-03",
+            "orders": 166
+          },
+          {
+            "date": "2026-11-04",
+            "orders": 153
+          },
+          {
+            "date": "2026-11-05",
+            "orders": 174
+          },
+          {
+            "date": "2026-11-06",
+            "orders": 168
+          },
+          {
+            "date": "2026-11-07",
+            "orders": 165
+          },
+          {
+            "date": "2026-11-08",
+            "orders": 154
+          },
+          {
+            "date": "2026-11-09",
+            "orders": 160
+          },
+          {
+            "date": "2026-11-10",
+            "orders": 189
+          },
+          {
+            "date": "2026-11-11",
+            "orders": 149
+          },
+          {
+            "date": "2026-11-12",
+            "orders": 151
+          },
+          {
+            "date": "2026-11-13",
+            "orders": 171
+          },
+          {
+            "date": "2026-11-14",
+            "orders": 165
+          },
+          {
+            "date": "2026-11-15",
+            "orders": 123
+          },
+          {
+            "date": "2026-11-16",
+            "orders": 142
+          },
+          {
+            "date": "2026-11-17",
+            "orders": 171
+          },
+          {
+            "date": "2026-11-18",
+            "orders": 185
+          },
+          {
+            "date": "2026-11-19",
+            "orders": 131
+          },
+          {
+            "date": "2026-11-20",
+            "orders": 167
+          },
+          {
+            "date": "2026-11-21",
+            "orders": 166
+          },
+          {
+            "date": "2026-11-22",
+            "orders": 149
+          }
+        ],
+        "daily_forecast": [
+          {
+            "date": "2026-11-23",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-11-24",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-11-25",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-11-26",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-11-27",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-11-28",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-11-29",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-11-30",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-01",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-02",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-03",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-04",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-05",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-06",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-07",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-08",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-09",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-10",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-11",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-12",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-13",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-14",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-15",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-16",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-17",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-18",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-19",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          },
+          {
+            "date": "2026-12-20",
+            "predicted_orders": 157.0,
+            "lower_90": 126.8,
+            "upper_90": 187.2
+          }
+        ],
+        "limitations": "Chronological holdout covers 14 days from a 56-day post-launch series (8 weeks). Assumes stable pricing, free-delivery policy, and store hours; cannot foresee promotions, holidays, or weather shocks. SARIMA is executed automatically when statsmodels is installed locally."
+      }
+    }
+  },
+  "scenarios": {
+    "disclaimer": "All non-baseline scenarios are HYPOTHETICAL simulations \u2014 NOT actual historical outcomes. Order volume changes assume proportional variable costs and spare store capacity without modeling demand elasticity.",
+    "baseline": {
+      "night_orders": 29343,
+      "store_nights": 896,
+      "gmv": 13940154.26,
+      "discounts": 318078.94,
+      "delivery_fees": 339725.0,
+      "net_revenue": 3336581.62,
+      "rider_cost": 1701894.0,
+      "packaging_cost": 205401.0,
+      "fixed_store_cost": 2060800.0,
+      "total_operating_costs": 3968095.0,
+      "contribution_margin": -631513.38,
+      "cm_per_order": -21.52,
+      "avg_pre_store_cm_per_order": 48.71,
+      "breakeven_total_orders": 42308,
+      "breakeven_orders_per_store_night": 47.22,
+      "volume_gap_to_breakeven_pct": 44.18
+    },
+    "rider_cost_increase": [
+      {
+        "group": "Rider Cost Increase",
+        "scenario": "Actual Baseline (0%)",
+        "is_actual": true,
+        "orders": 29343,
+        "expected_revenue": 3336581.62,
+        "rider_cost": 1701894.0,
+        "packaging_cost": 205401.0,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 3968095.0,
+        "contribution_margin": -631513.38,
+        "cm_per_order": -21.52,
+        "change_vs_actual_cm": 0.0,
+        "change_vs_actual_cm_per_order": 0.0,
+        "assumption_note": "Observed historical actuals."
+      },
+      {
+        "group": "Rider Cost Increase",
+        "scenario": "Rider Cost +10% (Hypothetical)",
+        "is_actual": false,
+        "orders": 29343,
+        "expected_revenue": 3336581.62,
+        "rider_cost": 1872083.4,
+        "packaging_cost": 205401.0,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 4138284.4,
+        "contribution_margin": -801702.78,
+        "cm_per_order": -27.32,
+        "change_vs_actual_cm": -170189.4,
+        "change_vs_actual_cm_per_order": -5.8,
+        "assumption_note": "Assumes +10% courier payout per order; volume, revenue, packaging & fixed store cost held constant."
+      },
+      {
+        "group": "Rider Cost Increase",
+        "scenario": "Rider Cost +15% (Hypothetical)",
+        "is_actual": false,
+        "orders": 29343,
+        "expected_revenue": 3336581.62,
+        "rider_cost": 1957178.1,
+        "packaging_cost": 205401.0,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 4223379.1,
+        "contribution_margin": -886797.48,
+        "cm_per_order": -30.22,
+        "change_vs_actual_cm": -255284.1,
+        "change_vs_actual_cm_per_order": -8.7,
+        "assumption_note": "Assumes +15% courier payout per order; volume, revenue, packaging & fixed store cost held constant."
+      },
+      {
+        "group": "Rider Cost Increase",
+        "scenario": "Rider Cost +20% (Hypothetical)",
+        "is_actual": false,
+        "orders": 29343,
+        "expected_revenue": 3336581.62,
+        "rider_cost": 2042272.8,
+        "packaging_cost": 205401.0,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 4308473.8,
+        "contribution_margin": -971892.18,
+        "cm_per_order": -33.12,
+        "change_vs_actual_cm": -340378.8,
+        "change_vs_actual_cm_per_order": -11.6,
+        "assumption_note": "Assumes +20% courier payout per order; volume, revenue, packaging & fixed store cost held constant."
+      }
+    ],
+    "order_growth": [
+      {
+        "group": "Night Order Growth",
+        "scenario": "Current Demand (0%)",
+        "is_actual": true,
+        "orders": 29343,
+        "expected_revenue": 3336581.62,
+        "rider_cost": 1701894.0,
+        "packaging_cost": 205401.0,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 3968095.0,
+        "contribution_margin": -631513.38,
+        "cm_per_order": -21.52,
+        "change_vs_actual_cm": 0.0,
+        "change_vs_actual_cm_per_order": 0.0,
+        "assumption_note": "Observed historical actuals."
+      },
+      {
+        "group": "Night Order Growth",
+        "scenario": "Order Growth +5% (Hypothetical)",
+        "is_actual": false,
+        "orders": 30810,
+        "expected_revenue": 3503410.7,
+        "rider_cost": 1786988.7,
+        "packaging_cost": 215671.05,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 4063459.75,
+        "contribution_margin": -560049.05,
+        "cm_per_order": -18.18,
+        "change_vs_actual_cm": 71464.33,
+        "change_vs_actual_cm_per_order": 3.34,
+        "assumption_note": "Variable rider & packaging costs scale proportionally with +5% orders; fixed store cost held constant assuming spare night-store capacity (warning: sustained +20% surge may require extra riders or peak-hour surge payouts)."
+      },
+      {
+        "group": "Night Order Growth",
+        "scenario": "Order Growth +10% (Hypothetical)",
+        "is_actual": false,
+        "orders": 32277,
+        "expected_revenue": 3670239.78,
+        "rider_cost": 1872083.4,
+        "packaging_cost": 225941.1,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 4158824.5,
+        "contribution_margin": -488584.72,
+        "cm_per_order": -15.14,
+        "change_vs_actual_cm": 142928.66,
+        "change_vs_actual_cm_per_order": 6.38,
+        "assumption_note": "Variable rider & packaging costs scale proportionally with +10% orders; fixed store cost held constant assuming spare night-store capacity (warning: sustained +20% surge may require extra riders or peak-hour surge payouts)."
+      },
+      {
+        "group": "Night Order Growth",
+        "scenario": "Order Growth +20% (Hypothetical)",
+        "is_actual": false,
+        "orders": 35212,
+        "expected_revenue": 4003897.94,
+        "rider_cost": 2042272.8,
+        "packaging_cost": 246481.2,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 4349554.0,
+        "contribution_margin": -345656.06,
+        "cm_per_order": -9.82,
+        "change_vs_actual_cm": 285857.32,
+        "change_vs_actual_cm_per_order": 11.71,
+        "assumption_note": "Variable rider & packaging costs scale proportionally with +20% orders; fixed store cost held constant assuming spare night-store capacity (warning: sustained +20% surge may require extra riders or peak-hour surge payouts)."
+      }
+    ],
+    "order_decline": [
+      {
+        "group": "Order Volume Decline",
+        "scenario": "Order Decline -5% (Hypothetical)",
+        "is_actual": false,
+        "orders": 27876,
+        "expected_revenue": 3169752.54,
+        "rider_cost": 1616799.3,
+        "packaging_cost": 195130.95,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 3872730.25,
+        "contribution_margin": -702977.71,
+        "cm_per_order": -25.22,
+        "change_vs_actual_cm": -71464.33,
+        "change_vs_actual_cm_per_order": -3.7,
+        "assumption_note": "Assumes -5% volume drop with proportional variable-cost reduction; fixed \u20b92,300/store-night cost persists across all 16 stores."
+      },
+      {
+        "group": "Order Volume Decline",
+        "scenario": "Order Decline -10% (Hypothetical)",
+        "is_actual": false,
+        "orders": 26409,
+        "expected_revenue": 3002923.46,
+        "rider_cost": 1531704.6,
+        "packaging_cost": 184860.9,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 3777365.5,
+        "contribution_margin": -774442.04,
+        "cm_per_order": -29.33,
+        "change_vs_actual_cm": -142928.66,
+        "change_vs_actual_cm_per_order": -7.8,
+        "assumption_note": "Assumes -10% volume drop with proportional variable-cost reduction; fixed \u20b92,300/store-night cost persists across all 16 stores."
+      },
+      {
+        "group": "Order Volume Decline",
+        "scenario": "Order Decline -20% (Hypothetical)",
+        "is_actual": false,
+        "orders": 23474,
+        "expected_revenue": 2669265.3,
+        "rider_cost": 1361515.2,
+        "packaging_cost": 164320.8,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 3586636.0,
+        "contribution_margin": -917370.7,
+        "cm_per_order": -39.08,
+        "change_vs_actual_cm": -285857.32,
+        "change_vs_actual_cm_per_order": -17.56,
+        "assumption_note": "Assumes -20% volume drop with proportional variable-cost reduction; fixed \u20b92,300/store-night cost persists across all 16 stores."
+      }
+    ],
+    "fee_and_discount_changes": [
+      {
+        "group": "Fee & Discount Changes",
+        "scenario": "Actual Baseline (observed mix)",
+        "is_actual": true,
+        "orders": 29343,
+        "expected_revenue": 3336581.62,
+        "rider_cost": 1701894.0,
+        "packaging_cost": 205401.0,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 3968095.0,
+        "contribution_margin": -631513.38,
+        "cm_per_order": -21.52,
+        "change_vs_actual_cm": 0.0,
+        "change_vs_actual_cm_per_order": 0.0,
+        "assumption_note": "Observed historical mix of control (\u20b925 fee) and free_delivery (\u20b90 fee) orders and promos."
+      },
+      {
+        "group": "Fee & Discount Changes",
+        "scenario": "Eliminate Free Delivery (\u20b925 fee on 100% orders)",
+        "is_actual": false,
+        "orders": 29343,
+        "expected_revenue": 3730431.57,
+        "rider_cost": 1701894.0,
+        "packaging_cost": 205401.0,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 3968095.0,
+        "contribution_margin": -237663.43,
+        "cm_per_order": -8.1,
+        "change_vs_actual_cm": 393849.95,
+        "change_vs_actual_cm_per_order": 13.42,
+        "assumption_note": "Static simulation assuming zero demand loss from removing free delivery (price elasticity NOT observed)."
+      },
+      {
+        "group": "Fee & Discount Changes",
+        "scenario": "Delivery Fee +\u20b910/order (avg fee lift)",
+        "is_actual": false,
+        "orders": 29343,
+        "expected_revenue": 3630011.62,
+        "rider_cost": 1701894.0,
+        "packaging_cost": 205401.0,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 3968095.0,
+        "contribution_margin": -338083.38,
+        "cm_per_order": -11.52,
+        "change_vs_actual_cm": 293430.0,
+        "change_vs_actual_cm_per_order": 10.0,
+        "assumption_note": "Static sensitivity assuming current order count holds at +\u20b910 higher average fee."
+      },
+      {
+        "group": "Fee & Discount Changes",
+        "scenario": "Cut Discounts by 50% (halve promos)",
+        "is_actual": false,
+        "orders": 29343,
+        "expected_revenue": 3371570.25,
+        "rider_cost": 1701894.0,
+        "packaging_cost": 205401.0,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 3968095.0,
+        "contribution_margin": -596524.75,
+        "cm_per_order": -20.33,
+        "change_vs_actual_cm": 34988.63,
+        "change_vs_actual_cm_per_order": 1.19,
+        "assumption_note": "Net revenue captures 22% of saved discount (cost-sheet formula). Assumes unchanged order volume."
+      },
+      {
+        "group": "Fee & Discount Changes",
+        "scenario": "Full Free Delivery (\u20b90 fee on 100% orders)",
+        "is_actual": false,
+        "orders": 29343,
+        "expected_revenue": 2996856.57,
+        "rider_cost": 1701894.0,
+        "packaging_cost": 205401.0,
+        "fixed_store_cost": 2060800.0,
+        "total_operating_costs": 3968095.0,
+        "contribution_margin": -971238.43,
+        "cm_per_order": -33.1,
+        "change_vs_actual_cm": -339725.05,
+        "change_vs_actual_cm_per_order": -11.58,
+        "assumption_note": "Static simulation removing all delivery fee revenue while keeping actual volume & variable costs fixed."
+      }
+    ]
+  },
+  "insights": [
+    {
+      "id": "P7-INS-01",
+      "category": "City Profitability (Best)",
+      "finding": "Bengaluru is the strongest (closest-to-breakeven) night market.",
+      "supporting_evidence": "Night CM/order: \u20b9-1.77 (Total CM: \u20b9-17,815.80 across 10,070 orders; Net GMV \u20b94,672,821.09).",
+      "business_impact": "Outperforms Hyderabad by \u20b950.37/order due to higher store throughput spreading the \u20b92,300/night fixed cost.",
+      "suggested_action": "Prioritize Bengaluru (and Mumbai at \u20b9-9.41/order) for selective fee optimization and capacity investment before expanding weaker cities.",
+      "limitation": "All four cities currently remain negative after fixed night store operating costs; 'most profitable' here means smallest loss per order."
+    },
+    {
+      "id": "P7-INS-02",
+      "category": "City Profitability (Worst)",
+      "finding": "Hyderabad is the most loss-making night city per order.",
+      "supporting_evidence": "Night CM/order: \u20b9-52.14 (Total CM: \u20b9-263,895.88 across 5,061 orders; fixed store cost \u20b9515,200.00).",
+      "business_impact": "Contributes 41.8% of total Night Owl net losses despite representing only 17.2% of orders.",
+      "suggested_action": "Consolidate Hyderabad (and Gurugram) from 4 night-enabled stores to 2 high-density hubs or test reduced night hours.",
+      "limitation": "Hub consolidation assumes demand spillover does not severely reduce delivery SLA or customer retention."
+    },
+    {
+      "id": "P7-INS-03",
+      "category": "Night Demand Growth",
+      "finding": "Post-launch night demand changed -10.34% from Week 1 to Week 8, with Gurugram leading recent momentum.",
+      "supporting_evidence": "Overall weekly night orders moved from 3,946 (Week 1) to 3,538 (Week 8). By city first-7d\u2192last-7d change: Gurugram -3.58% (28d forecast: 2,486 orders).",
+      "business_impact": "Even at current run-rate, volume sits +44.2% below the 47.22 orders/store-night breakeven mark.",
+      "suggested_action": "Avoid adding new night stores until existing stores average above ~47 orders/night at positive pre-store contribution.",
+      "limitation": "Historical window is 8 post-launch weeks; seasonal holiday effects are not observed."
+    },
+    {
+      "id": "P7-INS-04",
+      "category": "Weakest Operating Hours",
+      "finding": "Late-night hours (02:00\u201304:00 IST) drive heavy losses while 00:00\u201301:00 IST is profitable.",
+      "supporting_evidence": "00:00\u201301:00 IST: \u20b9+6.90/order (\u20b984,757.63 total) vs weakest hour 03:00\u201304:00 IST: \u20b9-124.64/order (\u20b9-369,294.38 total).",
+      "business_impact": "Low order counts after 02:00 IST cannot absorb fixed night store staffing + \u20b958/order night rider payout.",
+      "suggested_action": "Pilot closing night service at 02:00 IST in low-density stores (Gurugram/Hyderabad) or switching 02:00\u201304:00 to higher minimum order value / surge fee.",
+      "limitation": "Hourly profitability uses an equal 25%/hour fixed store cost split; actual shift-end staffing costs may be step-fixed."
+    },
+    {
+      "id": "P7-INS-05",
+      "category": "Main Cost Drivers",
+      "finding": "Fixed store operating cost and rider payouts account for ~94% of total night operating cost.",
+      "supporting_evidence": "Fixed store cost: \u20b92,060,800.00 (51.9%), Rider cost: \u20b91,701,894.00 (42.9%), Packaging: \u20b9205,401.00 (5.2%) \u2014 total \u20b93,968,095.00.",
+      "business_impact": "Every +10% rider cost hike adds ~\u20b9170,189 in cost over 8 weeks; under +20% rider inflation night CM drops to \u20b9-971,892.18 (\u20b9-33.12/order).",
+      "suggested_action": "Focus cost reduction on two levers: multi-order rider batching (to lower cost per drop) and store-hour/hub rationalization (to cut fixed \u20b92,300/night charges).",
+      "limitation": "Dataset records rider cost per order by hour rather than rider shift hours, so batching savings must be field-tested."
+    },
+    {
+      "id": "P7-INS-06",
+      "category": "Customer Repeat & Overlap",
+      "finding": "Night Owl attracts loyal repeat users who predominantly overlap with daytime buyers.",
+      "supporting_evidence": "86.31% of night customers also order daytime; repeat night customers drive 95.71% of night GMV (night repeat rate: 85.72%).",
+      "business_impact": "Core demand comes from high-value existing daytime users expanding wallet share rather than one-time promo hunters.",
+      "suggested_action": "Use targeted in-app cross-sell to high-frequency daytime users inside Bengaluru and Mumbai instead of broad free-delivery subsidies.",
+      "limitation": "Customer overlap is observational; the dataset does not measure whether night orders cannibalize daytime baskets."
+    },
+    {
+      "id": "P7-INS-07",
+      "category": "Free-Delivery Experiment",
+      "finding": "Unconditional free delivery lifted order volume significantly but eroded margin and showed novelty fade.",
+      "supporting_evidence": "Orders/user: 0.7467 vs 0.6501 (+14.85%, p=0.0). Pre-store CM/user: \u20b927.82 vs \u20b940.30 (\u20b9-12.48, p=0.0). Weekly lift faded from +22.37% (W1\u2013W4) to +7.46% (W5\u2013W8).",
+      "business_impact": "Removing unconditional free delivery (static simulation) improves CM to \u20b9-237,663.43 (\u20b9-8.10/order), though real elasticity must be validated.",
+      "suggested_action": "End unconditional \u20b90 delivery fee; test conditional free delivery above a \u20b9599\u2013\u20b9699 minimum basket.",
+      "limitation": "Static fee-removal simulation ignores churn/volume loss once the \u20b925 fee returns."
+    },
+    {
+      "id": "P7-INS-08",
+      "category": "4-Week Demand Forecast",
+      "finding": "Next 4 weeks of night demand are projected at ~13,926 orders (decreasing trend).",
+      "supporting_evidence": "Selected model: Holt-Winters Seasonal ETS (14-day chronological holdout MAE=16.08, RMSE=22.29, MAPE=3.27%). 90% band: 12,371\u201315,480 orders.",
+      "business_impact": "Near-term baseline volume alone will not close the ~44% breakeven gap without unit-economic fixes.",
+      "suggested_action": "Plan rider supply and store staffing against the ~497/day forecast (plus 90% upper bound on peak weekends).",
+      "limitation": "Chronological holdout covers 14 days from a 56-day post-launch series (8 weeks). Assumes stable pricing, free-delivery policy, and store hours; cannot foresee promotions, holidays, or weather shocks. SARIMA is executed automatically when statsmodels is installed locally."
+    },
+    {
+      "id": "P7-INS-09",
+      "category": "Profitability Risks",
+      "finding": "Higher night refund rate, courier inflation, and low late-hour density are the top three risks.",
+      "supporting_evidence": "Night refund rate: 2.72% vs Day 1.81% despite stronger on-time SLA (80.31% vs 66.58%); rider cost +20% worsens night CM by \u20b9340,378.80.",
+      "business_impact": "Unchecked courier inflation or refund leakage could push losses past \u20b91.2L/week even if order volume grows modestly.",
+      "suggested_action": "Audit late-night packing/inventory errors to cut avoidable refunds and cap subsidy burn immediately.",
+      "limitation": "Refund root-cause reason codes (damaged, missing item, wrong order) are not present in the dataset."
+    }
+  ],
+  "cfo_summary": {
+    "overall_conclusion": "CONDITIONAL CONTINUE \u2014 MODIFY UNIT ECONOMICS BEFORE SCALING",
+    "evidence_assessment": "Mixed Evidence",
+    "executive_rationale": "Do NOT blindly shut down or blindly scale Night Owl. Current full-window operations lose \u20b9631,513.38 (\u20b9-21.52/order), and unconditional free delivery destroys \u20b912.48/assigned user in pre-store margin with fading novelty. However, core demand signals are strong (85.72% repeat rate, 86.31% daytime overlap, 80.31% on-time SLA, Bengaluru at \u20b9-1.77/order, 00:00\u201301:00 IST profitable at +\u20b96.90/order). Under static removal of free delivery, total night CM shifts to \u20b9-237,663.43 \u2014 meaning targeted fee thresholds + store-hour rationalization can plausibly test a path to profitability over the next 4\u20138 weeks.",
+    "questions": [
+      {
+        "number": 1,
+        "question": "Is midnight delivery profitable?",
+        "verdict": "NO (currently loss-making)",
+        "answer": "Post-launch night operations lost \u20b9631,513.38 (\u20b9-21.52/order) across 29,343 delivered orders and 896 store-nights, after accounting for rider (\u20b91,701,894.00), packaging (\u20b9205,401.00), and fixed night store costs (\u20b92,060,800.00). By contrast, daytime generated \u20b997.17/order pre-store."
+      },
+      {
+        "number": 2,
+        "question": "Which cities are profitable and loss-making?",
+        "verdict": "MIXED \u2014 0 profitable, 4 loss-making",
+        "answer": "All 4 cities post negative net CM after fixed store costs: Bengaluru \u20b9-1.77/order (\u20b9-17,815.80); Mumbai \u20b9-9.41/order (\u20b9-84,421.76); Gurugram \u20b9-50.65/order (\u20b9-265,379.94); Hyderabad \u20b9-52.14/order (\u20b9-263,895.88). Bengaluru and Mumbai are near breakeven; Hyderabad and Gurugram drive the steepest per-order losses."
+      },
+      {
+        "number": 3,
+        "question": "Does free delivery increase order volume?",
+        "verdict": "YES (short-term), FADING",
+        "answer": "Across all 42,000 assigned users, treatment raised night orders/user from 0.6501 to 0.7467 (+14.85%, p=0.0). However, weekly lift faded sharply from +22.37% (W1\u2013W4) to +7.46% (W5\u2013W8)."
+      },
+      {
+        "number": 4,
+        "question": "Does increased order volume translate into better contribution margin?",
+        "verdict": "MIXED \u2014 depends on fee subsidy",
+        "answer": "Paid/unsubsidized growth helps absorb fixed \u20b92,300/night store cost (hypothetical +20% order growth at constant unit economics moves CM to \u20b9-345,656.06, \u20b9-9.82/order). However, volume bought with unconditional free delivery REDUCED pre-store CM/assigned user by \u20b912.48 (p=0.0)."
+      },
+      {
+        "number": 5,
+        "question": "Are customers developing repeat night-order behavior?",
+        "verdict": "YES (strong repeat & overlap)",
+        "answer": "85.72% of customers who ordered at night placed 2+ night orders, and 86.31% also placed daytime orders. Caveat: repeat behavior occurred while free delivery was active for half the cohort \u2014 unsubsidized retention still needs monitoring."
+      },
+      {
+        "number": 6,
+        "question": "What are the biggest cost drivers?",
+        "verdict": "Fixed store cost + Rider payout",
+        "answer": "Fixed night store cost (\u20b92,060,800.00, 51.9%) and hourly rider cost (\u20b91,701,894.00, 42.9%) make up 94%+ of total operating costs; packaging is \u20b9205,401.00 (5.2%)."
+      },
+      {
+        "number": 7,
+        "question": "What happens under higher rider costs?",
+        "verdict": "Significant downside risk (hypothetical)",
+        "answer": "Holding volume & revenue constant: +10% rider cost \u2192 \u20b9-801,702.78 (\u20b9-27.32/order); +15% \u2192 \u20b9-886,797.48 (\u20b9-30.22/order); +20% \u2192 \u20b9-971,892.18 (\u20b9-33.12/order)."
+      },
+      {
+        "number": 8,
+        "question": "What demand is expected over the next four weeks?",
+        "verdict": "13,926 orders (decreasing)",
+        "answer": "Using the winning time-validated model (Holt-Winters Seasonal ETS, holdout MAPE 3.27%, RMSE 22.29), projected 28-day night demand (2026-11-23 to 2026-12-20) is 13,926 orders (~497.3/day; 90% band 12,371\u201315,480)."
+      },
+      {
+        "number": 9,
+        "question": "What actions should management take?",
+        "verdict": "4 prioritized actions",
+        "answer": "1) Replace unconditional free delivery with a minimum-order threshold (e.g., \u20b9599+). 2) Rationalize low-density night stores & 02:00\u201304:00 IST hours in Hyderabad and Gurugram. 3) Focus growth spend on Bengaluru and Mumbai (near breakeven). 4) Audit late-night refunds (2.72% vs 1.81% day) and pilot rider order batching before scaling."
+      }
+    ]
+  }
+}

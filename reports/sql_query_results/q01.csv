@@ -1,0 +1,2 @@
+raw_order_rows,unique_orders,non_test_cleaned_orders,delivered_orders,cancelled_orders,refunded_ledger_rows,test_orders_excluded,min_delivered_date,max_delivered_date
+340249,336547,335647,316981,8661,10005,900,2026-08-03,2026-11-22

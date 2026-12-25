@@ -1,0 +1,626 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [ 5 0 R 7 0 R 9 0 R ] /Count 3 >>
+endobj
+4 0 obj
+<< /Length 7316 >>
+stream
+0.06 0.09 0.16 rg
+0 828.0 595.0 14 re f
+0.15 0.39 0.92 rg
+0 825.0 595.0 3 re f
+0.06 0.09 0.16 rg
+44.0 726.0 507.0 64 re f
+1 1 1 rg
+BT /F2 17 Tf 60.0 762.0 Td (Zippto Night Owl - Detailed Analytics Report) Tj ET
+0.80 0.86 0.95 rg
+BT /F1 9.5 Tf 60.0 742.0 Td (Data Quality, Unit Economics, Experiment, Forecasting & Scenarios | 2026-12-24) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 12 Tf 44.0 698.0 Td (1. Data Quality & Cleaning Summary) Tj ET
+0.15 0.39 0.92 RG 1.1 w
+44.0 694.0 m 551.0 694.0 l S
+0.06 0.09 0.16 rg
+44.0 663.5 507.0 16.5 re f
+1 1 1 rg
+BT /F2 7.5 Tf 48.0 668.5 Td (Audit Metric) Tj ET
+BT /F2 7.5 Tf 233.0 668.5 Td (Verified Count) Tj ET
+BT /F2 7.5 Tf 333.0 668.5 Td (Details) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 647.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 652.3 Td (Raw order rows \(unmodified CSV\)) Tj ET
+BT /F1 7.3 Tf 233.0 652.3 Td (340,249) Tj ET
+BT /F1 7.3 Tf 333.0 652.3 Td (orders_edc4f4fe.csv) Tj ET
+0.95 0.96 0.98 rg
+44.0 630.5 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 630.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 635.8 Td (Exact duplicate rows removed) Tj ET
+BT /F1 7.3 Tf 233.0 635.8 Td (1,133) Tj ET
+BT /F1 7.3 Tf 333.0 635.8 Td (Identical full-row matches) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 614.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 619.3 Td (Alias / TZ duplicates resolved) Tj ET
+BT /F1 7.3 Tf 233.0 619.3 Td (2,569) Tj ET
+BT /F1 7.3 Tf 333.0 619.3 Td (13 city variants -> 4 canonical) Tj ET
+0.95 0.96 0.98 rg
+44.0 597.5 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 597.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 602.8 Td (UTC timestamps converted -> IST) Tj ET
+BT /F1 7.3 Tf 233.0 602.8 Td (102,224) Tj ET
+BT /F1 7.3 Tf 333.0 602.8 Td (legacy_pos \(+05:30 verified\)) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 581.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 586.3 Td (Delivered non-test orders) Tj ET
+BT /F1 7.3 Tf 233.0 586.3 Td (316,981) Tj ET
+BT /F1 7.3 Tf 333.0 586.3 Td (900 test orders excluded) Tj ET
+0.95 0.96 0.98 rg
+44.0 564.5 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 564.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 569.8 Td (Parent-linked refund rows \(-R\)) Tj ET
+BT /F1 7.3 Tf 233.0 569.8 Td (10,005) Tj ET
+BT /F1 7.3 Tf 333.0 569.8 Td (100% matched to delivered parent) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 12 Tf 44.0 547.5 Td (2. Unit Economics & Hourly Profitability) Tj ET
+0.15 0.39 0.92 RG 1.1 w
+44.0 543.5 m 551.0 543.5 l S
+0.06 0.09 0.16 rg
+44.0 513.0 507.0 16.5 re f
+1 1 1 rg
+BT /F2 7.5 Tf 48.0 518.0 Td (Night Unit Economics Component) Tj ET
+BT /F2 7.5 Tf 268.0 518.0 Td (Post-Launch Total) Tj ET
+BT /F2 7.5 Tf 423.0 518.0 Td (Per Order) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 496.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 501.8 Td (Gross GMV) Tj ET
+BT /F1 7.3 Tf 268.0 501.8 Td (INR 13,940,154.26) Tj ET
+BT /F1 7.3 Tf 423.0 501.8 Td (INR 475.08) Tj ET
+0.95 0.96 0.98 rg
+44.0 480.0 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 480.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 485.3 Td (Discounts) Tj ET
+BT /F1 7.3 Tf 268.0 485.3 Td (INR 318,078.94) Tj ET
+BT /F1 7.3 Tf 423.0 485.3 Td (INR 10.84) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 463.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 468.8 Td (Delivery Fees) Tj ET
+BT /F1 7.3 Tf 268.0 468.8 Td (INR 339,725.00) Tj ET
+BT /F1 7.3 Tf 423.0 468.8 Td (INR 11.58) Tj ET
+0.95 0.96 0.98 rg
+44.0 447.0 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 447.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 452.3 Td (Net Revenue \(Cost Sheet\)) Tj ET
+BT /F1 7.3 Tf 268.0 452.3 Td (INR 3,336,581.62) Tj ET
+BT /F1 7.3 Tf 423.0 452.3 Td (INR 113.71) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 430.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 435.8 Td (Rider Cost \(hourly rate\)) Tj ET
+BT /F1 7.3 Tf 268.0 435.8 Td (INR 1,701,894.00) Tj ET
+BT /F1 7.3 Tf 423.0 435.8 Td (INR 58.00) Tj ET
+0.95 0.96 0.98 rg
+44.0 414.0 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 414.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 419.3 Td (Packaging Cost \(INR 7/order\)) Tj ET
+BT /F1 7.3 Tf 268.0 419.3 Td (INR 205,401.00) Tj ET
+BT /F1 7.3 Tf 423.0 419.3 Td (INR 7.00) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 397.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 402.8 Td (Fixed Night Store Cost \(896 store-nights\)) Tj ET
+BT /F1 7.3 Tf 268.0 402.8 Td (INR 2,060,800.00) Tj ET
+BT /F1 7.3 Tf 423.0 402.8 Td (INR 70.23) Tj ET
+0.95 0.96 0.98 rg
+44.0 381.0 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 381.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 386.3 Td (Total Contribution Margin) Tj ET
+BT /F1 7.3 Tf 268.0 386.3 Td (-INR 631,513.38) Tj ET
+BT /F1 7.3 Tf 423.0 386.3 Td (-INR 21.52) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 9.0 Tf 44.0 372.0 Td (Night CM per Order by IST Hour \(equal 25% fixed-cost split assumption\)) Tj ET
+0.18 0.22 0.30 rg
+BT /F1 7.6 Tf 44.0 347.5 Td (00:00-01:00 IST) Tj ET
+0.02 0.59 0.41 rg
+311.0 346.5 8.1 10.0 re f
+0.12 0.16 0.23 rg
+BT /F1 7.4 Tf 469.0 347.5 Td (INR 6.90) Tj ET
+0.18 0.22 0.30 rg
+BT /F1 7.6 Tf 44.0 330.5 Td (01:00-02:00 IST) Tj ET
+0.86 0.15 0.15 rg
+298.8 329.5 12.2 10.0 re f
+0.12 0.16 0.23 rg
+BT /F1 7.4 Tf 469.0 330.5 Td (INR -10.38) Tj ET
+0.18 0.22 0.30 rg
+BT /F1 7.6 Tf 44.0 313.5 Td (02:00-03:00 IST) Tj ET
+0.86 0.15 0.15 rg
+254.5 312.5 56.5 10.0 re f
+0.12 0.16 0.23 rg
+BT /F1 7.4 Tf 469.0 313.5 Td (INR -48.22) Tj ET
+0.18 0.22 0.30 rg
+BT /F1 7.6 Tf 44.0 296.5 Td (03:00-04:00 IST) Tj ET
+0.86 0.15 0.15 rg
+165.1 295.5 145.9 10.0 re f
+0.12 0.16 0.23 rg
+BT /F1 7.4 Tf 469.0 296.5 Td (INR -124.64) Tj ET
+0.39 0.45 0.55 RG 0.7 w
+311.0 293.0 m 311.0 360.0 l S
+0.06 0.09 0.16 rg
+BT /F2 12 Tf 44.0 272.0 Td (3. Customer Analytics & Segments) Tj ET
+0.15 0.39 0.92 RG 1.1 w
+44.0 268.0 m 551.0 268.0 l S
+0.06 0.09 0.16 rg
+44.0 237.5 507.0 16.5 re f
+1 1 1 rg
+BT /F2 7.5 Tf 48.0 242.5 Td (Customer Metric) Tj ET
+BT /F2 7.5 Tf 328.0 242.5 Td (Value) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 221.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 226.3 Td (Night customers also ordering daytime) Tj ET
+BT /F1 7.3 Tf 328.0 226.3 Td (86.31%) Tj ET
+0.95 0.96 0.98 rg
+44.0 204.5 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 204.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 209.8 Td (Repeat night customer GMV share) Tj ET
+BT /F1 7.3 Tf 328.0 209.8 Td (95.71%) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 188.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 193.3 Td (Night repeat rate \(>=2 orders\)) Tj ET
+BT /F1 7.3 Tf 328.0 193.3 Td (85.72%) Tj ET
+0.95 0.96 0.98 rg
+44.0 171.5 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 171.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 176.8 Td (Avg total orders: Both Night & Day vs Day-Only) Tj ET
+BT /F1 7.3 Tf 328.0 176.8 Td (7.257 vs 3.968) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 12 Tf 44.0 154.5 Td (4. Forecasting Methodology & Model Comparison) Tj ET
+0.15 0.39 0.92 RG 1.1 w
+44.0 150.5 m 551.0 150.5 l S
+0.12 0.16 0.23 rg
+BT /F1 8.3 Tf 44.0 136.5 Td (Chronological time-based holdout \(train: 42 days [2026-09-28..2026-11-08], test: 14 days) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.3 Tf 44.0 124.0 Td ([2026-11-09..2026-11-22]\) - NO random split) Tj ET
+0.82 0.85 0.90 RG 0.5 w
+44.0 34.0 m 551.0 34.0 l S
+0.39 0.45 0.55 rg
+BT /F1 7.5 Tf 44.0 22.0 Td (Zippto Night Owl | Detailed Analytics | Generated 2026-12-24) Tj ET
+BT /F1 7.5 Tf 493.0 22.0 Td (Page 1 of 3) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 12527 >>
+stream
+0.06 0.09 0.16 rg
+0 828.0 595.0 14 re f
+0.15 0.39 0.92 rg
+0 825.0 595.0 3 re f
+0.06 0.09 0.16 rg
+44.0 769.5 507.0 16.5 re f
+1 1 1 rg
+BT /F2 7.5 Tf 48.0 774.5 Td (Model) Tj ET
+BT /F2 7.5 Tf 233.0 774.5 Td (MAE \(ord/day\)) Tj ET
+BT /F2 7.5 Tf 313.0 774.5 Td (RMSE \(ord/day\)) Tj ET
+BT /F2 7.5 Tf 403.0 774.5 Td (MAPE \(%\)) Tj ET
+BT /F2 7.5 Tf 478.0 774.5 Td (Selected) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 753.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 758.3 Td (Holt-Winters Seasonal ETS) Tj ET
+BT /F1 7.3 Tf 233.0 758.3 Td (16.08) Tj ET
+BT /F1 7.3 Tf 313.0 758.3 Td (22.29) Tj ET
+BT /F1 7.3 Tf 403.0 758.3 Td (3.27%) Tj ET
+BT /F1 7.3 Tf 478.0 758.3 Td (WINNER) Tj ET
+0.95 0.96 0.98 rg
+44.0 736.5 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 736.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 741.8 Td (Exponential Smoothing \(SES\)) Tj ET
+BT /F1 7.3 Tf 233.0 741.8 Td (16.21) Tj ET
+BT /F1 7.3 Tf 313.0 741.8 Td (23.66) Tj ET
+BT /F1 7.3 Tf 403.0 741.8 Td (3.3%) Tj ET
+BT /F1 7.3 Tf 478.0 741.8 Td () Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 720.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 725.3 Td (Moving Average \(7-day\)) Tj ET
+BT /F1 7.3 Tf 233.0 725.3 Td (17.54) Tj ET
+BT /F1 7.3 Tf 313.0 725.3 Td (24.71) Tj ET
+BT /F1 7.3 Tf 403.0 725.3 Td (3.57%) Tj ET
+BT /F1 7.3 Tf 478.0 725.3 Td () Tj ET
+0.95 0.96 0.98 rg
+44.0 703.5 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 703.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 708.8 Td (Seasonal OLS Trend x DOW) Tj ET
+BT /F1 7.3 Tf 233.0 708.8 Td (22.64) Tj ET
+BT /F1 7.3 Tf 313.0 708.8 Td (25.8) Tj ET
+BT /F1 7.3 Tf 403.0 708.8 Td (4.43%) Tj ET
+BT /F1 7.3 Tf 478.0 708.8 Td () Tj ET
+0.06 0.09 0.16 rg
+44.0 678.0 507.0 16.5 re f
+1 1 1 rg
+BT /F2 7.5 Tf 48.0 683.0 Td (City) Tj ET
+BT /F2 7.5 Tf 120.0 683.0 Td (Selected Model) Tj ET
+BT /F2 7.5 Tf 250.0 683.0 Td (Holdout RMSE) Tj ET
+BT /F2 7.5 Tf 324.0 683.0 Td (MAPE \(%\)) Tj ET
+BT /F2 7.5 Tf 386.0 683.0 Td (28-Day Forecast) Tj ET
+BT /F2 7.5 Tf 471.0 683.0 Td (Trend) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 661.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 666.8 Td (Bengaluru) Tj ET
+BT /F1 7.3 Tf 120.0 666.8 Td (Holt-Winters Seasonal ET) Tj ET
+BT /F1 7.3 Tf 250.0 666.8 Td (12.33) Tj ET
+BT /F1 7.3 Tf 324.0 666.8 Td (6.25%) Tj ET
+BT /F1 7.3 Tf 386.0 666.8 Td (4,869) Tj ET
+BT /F1 7.3 Tf 471.0 666.8 Td (decreasing) Tj ET
+0.95 0.96 0.98 rg
+44.0 645.0 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 645.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 650.3 Td (Gurugram) Tj ET
+BT /F1 7.3 Tf 120.0 650.3 Td (Exponential Smoothing \(S) Tj ET
+BT /F1 7.3 Tf 250.0 650.3 Td (6.71) Tj ET
+BT /F1 7.3 Tf 324.0 650.3 Td (5.77%) Tj ET
+BT /F1 7.3 Tf 386.0 650.3 Td (2,486) Tj ET
+BT /F1 7.3 Tf 471.0 650.3 Td (stable/flat) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 628.5 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 633.8 Td (Hyderabad) Tj ET
+BT /F1 7.3 Tf 120.0 633.8 Td (Seasonal OLS Trend x DOW) Tj ET
+BT /F1 7.3 Tf 250.0 633.8 Td (7.42) Tj ET
+BT /F1 7.3 Tf 324.0 633.8 Td (6.79%) Tj ET
+BT /F1 7.3 Tf 386.0 633.8 Td (2,243) Tj ET
+BT /F1 7.3 Tf 471.0 633.8 Td (stable/flat) Tj ET
+0.95 0.96 0.98 rg
+44.0 612.0 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 612.0 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 617.3 Td (Mumbai) Tj ET
+BT /F1 7.3 Tf 120.0 617.3 Td (Exponential Smoothing \(S) Tj ET
+BT /F1 7.3 Tf 250.0 617.3 Td (18.35) Tj ET
+BT /F1 7.3 Tf 324.0 617.3 Td (9.91%) Tj ET
+BT /F1 7.3 Tf 386.0 617.3 Td (4,396) Tj ET
+BT /F1 7.3 Tf 471.0 617.3 Td (stable/flat) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 12 Tf 44.0 595.0 Td (5. Scenario Analysis \(Hypothetical Simulations\)) Tj ET
+0.15 0.39 0.92 RG 1.1 w
+44.0 591.0 m 551.0 591.0 l S
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 44.0 577.0 Td (All non-baseline scenarios are HYPOTHETICAL simulations - NOT actual historical outcomes. Order volume changes) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 44.0 564.8 Td (assume proportional variable costs and spare store capacity without modeling demand elasticity.) Tj ET
+0.06 0.09 0.16 rg
+44.0 533.1 507.0 16.5 re f
+1 1 1 rg
+BT /F2 7.5 Tf 48.0 538.1 Td (Scenario) Tj ET
+BT /F2 7.5 Tf 213.0 538.1 Td (Orders) Tj ET
+BT /F2 7.5 Tf 268.0 538.1 Td (Expected Rev) Tj ET
+BT /F2 7.5 Tf 346.0 538.1 Td (Total Costs) Tj ET
+BT /F2 7.5 Tf 424.0 538.1 Td (Total CM) Tj ET
+BT /F2 7.5 Tf 497.0 538.1 Td (CM / Order) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 516.6 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 521.9 Td (Actual Baseline \(0%\)) Tj ET
+BT /F1 7.3 Tf 213.0 521.9 Td (29,343) Tj ET
+BT /F1 7.3 Tf 268.0 521.9 Td (INR 3,336,581.62) Tj ET
+BT /F1 7.3 Tf 346.0 521.9 Td (INR 3,968,095.00) Tj ET
+BT /F1 7.3 Tf 424.0 521.9 Td (-INR 631,513.38) Tj ET
+BT /F1 7.3 Tf 497.0 521.9 Td (-INR 21.52) Tj ET
+0.95 0.96 0.98 rg
+44.0 500.1 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 500.1 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 505.4 Td (Rider Cost +10% \(Hypothetical\)) Tj ET
+BT /F1 7.3 Tf 213.0 505.4 Td (29,343) Tj ET
+BT /F1 7.3 Tf 268.0 505.4 Td (INR 3,336,581.62) Tj ET
+BT /F1 7.3 Tf 346.0 505.4 Td (INR 4,138,284.40) Tj ET
+BT /F1 7.3 Tf 424.0 505.4 Td (-INR 801,702.78) Tj ET
+BT /F1 7.3 Tf 497.0 505.4 Td (-INR 27.32) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 483.6 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 488.9 Td (Rider Cost +15% \(Hypothetical\)) Tj ET
+BT /F1 7.3 Tf 213.0 488.9 Td (29,343) Tj ET
+BT /F1 7.3 Tf 268.0 488.9 Td (INR 3,336,581.62) Tj ET
+BT /F1 7.3 Tf 346.0 488.9 Td (INR 4,223,379.10) Tj ET
+BT /F1 7.3 Tf 424.0 488.9 Td (-INR 886,797.48) Tj ET
+BT /F1 7.3 Tf 497.0 488.9 Td (-INR 30.22) Tj ET
+0.95 0.96 0.98 rg
+44.0 467.1 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 467.1 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 472.4 Td (Rider Cost +20% \(Hypothetical\)) Tj ET
+BT /F1 7.3 Tf 213.0 472.4 Td (29,343) Tj ET
+BT /F1 7.3 Tf 268.0 472.4 Td (INR 3,336,581.62) Tj ET
+BT /F1 7.3 Tf 346.0 472.4 Td (INR 4,308,473.80) Tj ET
+BT /F1 7.3 Tf 424.0 472.4 Td (-INR 971,892.18) Tj ET
+BT /F1 7.3 Tf 497.0 472.4 Td (-INR 33.12) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 450.6 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 455.9 Td (Order Growth +5% \(Hypothetical\)) Tj ET
+BT /F1 7.3 Tf 213.0 455.9 Td (30,810) Tj ET
+BT /F1 7.3 Tf 268.0 455.9 Td (INR 3,503,410.70) Tj ET
+BT /F1 7.3 Tf 346.0 455.9 Td (INR 4,063,459.75) Tj ET
+BT /F1 7.3 Tf 424.0 455.9 Td (-INR 560,049.05) Tj ET
+BT /F1 7.3 Tf 497.0 455.9 Td (-INR 18.18) Tj ET
+0.95 0.96 0.98 rg
+44.0 434.1 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 434.1 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 439.4 Td (Order Growth +10% \(Hypothetical\)) Tj ET
+BT /F1 7.3 Tf 213.0 439.4 Td (32,277) Tj ET
+BT /F1 7.3 Tf 268.0 439.4 Td (INR 3,670,239.78) Tj ET
+BT /F1 7.3 Tf 346.0 439.4 Td (INR 4,158,824.50) Tj ET
+BT /F1 7.3 Tf 424.0 439.4 Td (-INR 488,584.72) Tj ET
+BT /F1 7.3 Tf 497.0 439.4 Td (-INR 15.14) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 417.6 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 422.9 Td (Order Growth +20% \(Hypothetical\)) Tj ET
+BT /F1 7.3 Tf 213.0 422.9 Td (35,212) Tj ET
+BT /F1 7.3 Tf 268.0 422.9 Td (INR 4,003,897.94) Tj ET
+BT /F1 7.3 Tf 346.0 422.9 Td (INR 4,349,554.00) Tj ET
+BT /F1 7.3 Tf 424.0 422.9 Td (-INR 345,656.06) Tj ET
+BT /F1 7.3 Tf 497.0 422.9 Td (-INR 9.82) Tj ET
+0.95 0.96 0.98 rg
+44.0 401.1 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 401.1 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 406.4 Td (Order Decline -5% \(Hypothetical\)) Tj ET
+BT /F1 7.3 Tf 213.0 406.4 Td (27,876) Tj ET
+BT /F1 7.3 Tf 268.0 406.4 Td (INR 3,169,752.54) Tj ET
+BT /F1 7.3 Tf 346.0 406.4 Td (INR 3,872,730.25) Tj ET
+BT /F1 7.3 Tf 424.0 406.4 Td (-INR 702,977.71) Tj ET
+BT /F1 7.3 Tf 497.0 406.4 Td (-INR 25.22) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 384.6 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 389.9 Td (Order Decline -10% \(Hypothetical) Tj ET
+BT /F1 7.3 Tf 213.0 389.9 Td (26,409) Tj ET
+BT /F1 7.3 Tf 268.0 389.9 Td (INR 3,002,923.46) Tj ET
+BT /F1 7.3 Tf 346.0 389.9 Td (INR 3,777,365.50) Tj ET
+BT /F1 7.3 Tf 424.0 389.9 Td (-INR 774,442.04) Tj ET
+BT /F1 7.3 Tf 497.0 389.9 Td (-INR 29.33) Tj ET
+0.95 0.96 0.98 rg
+44.0 368.1 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 368.1 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 373.4 Td (Order Decline -20% \(Hypothetical) Tj ET
+BT /F1 7.3 Tf 213.0 373.4 Td (23,474) Tj ET
+BT /F1 7.3 Tf 268.0 373.4 Td (INR 2,669,265.30) Tj ET
+BT /F1 7.3 Tf 346.0 373.4 Td (INR 3,586,636.00) Tj ET
+BT /F1 7.3 Tf 424.0 373.4 Td (-INR 917,370.70) Tj ET
+BT /F1 7.3 Tf 497.0 373.4 Td (-INR 39.08) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 351.6 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 356.9 Td (Eliminate Free Delivery \(INR 25 fee) Tj ET
+BT /F1 7.3 Tf 213.0 356.9 Td (29,343) Tj ET
+BT /F1 7.3 Tf 268.0 356.9 Td (INR 3,730,431.57) Tj ET
+BT /F1 7.3 Tf 346.0 356.9 Td (INR 3,968,095.00) Tj ET
+BT /F1 7.3 Tf 424.0 356.9 Td (-INR 237,663.43) Tj ET
+BT /F1 7.3 Tf 497.0 356.9 Td (-INR 8.10) Tj ET
+0.95 0.96 0.98 rg
+44.0 335.1 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 335.1 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 340.4 Td (Delivery Fee +INR 10/order \(avg fee) Tj ET
+BT /F1 7.3 Tf 213.0 340.4 Td (29,343) Tj ET
+BT /F1 7.3 Tf 268.0 340.4 Td (INR 3,630,011.62) Tj ET
+BT /F1 7.3 Tf 346.0 340.4 Td (INR 3,968,095.00) Tj ET
+BT /F1 7.3 Tf 424.0 340.4 Td (-INR 338,083.38) Tj ET
+BT /F1 7.3 Tf 497.0 340.4 Td (-INR 11.52) Tj ET
+0.82 0.85 0.90 RG 0.4 w
+44.0 318.6 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 323.9 Td (Cut Discounts by 50% \(halve prom) Tj ET
+BT /F1 7.3 Tf 213.0 323.9 Td (29,343) Tj ET
+BT /F1 7.3 Tf 268.0 323.9 Td (INR 3,371,570.25) Tj ET
+BT /F1 7.3 Tf 346.0 323.9 Td (INR 3,968,095.00) Tj ET
+BT /F1 7.3 Tf 424.0 323.9 Td (-INR 596,524.75) Tj ET
+BT /F1 7.3 Tf 497.0 323.9 Td (-INR 20.33) Tj ET
+0.95 0.96 0.98 rg
+44.0 302.1 507.0 16.5 re f
+0.82 0.85 0.90 RG 0.4 w
+44.0 302.1 507.0 16.5 re S
+0.12 0.16 0.23 rg
+BT /F1 7.3 Tf 48.0 307.4 Td (Full Free Delivery \(INR 0 fee on 10) Tj ET
+BT /F1 7.3 Tf 213.0 307.4 Td (29,343) Tj ET
+BT /F1 7.3 Tf 268.0 307.4 Td (INR 2,996,856.57) Tj ET
+BT /F1 7.3 Tf 346.0 307.4 Td (INR 3,968,095.00) Tj ET
+BT /F1 7.3 Tf 424.0 307.4 Td (-INR 971,238.43) Tj ET
+BT /F1 7.3 Tf 497.0 307.4 Td (-INR 33.10) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 12 Tf 44.0 285.1 Td (6. Complete CFO Decision Summary \(9 Questions\)) Tj ET
+0.15 0.39 0.92 RG 1.1 w
+44.0 281.1 m 551.0 281.1 l S
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 267.1 Td (Q1: Is midnight delivery profitable? [NO \(currently loss-making\)]) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 251.5 Td (Post-launch night operations lost INR 631,513.38 \(INR -21.52/order\) across 29,343 delivered orders and 896) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 239.3 Td (store-nights, after accounting for rider \(INR 1,701,894.00\), packaging \(INR 205,401.00\), and fixed night store) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 227.1 Td (costs \(INR 2,060,800.00\). By contrast, daytime generated INR 97.17/order pre-store.) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 211.9 Td (Q2: Which cities are profitable and loss-making? [MIXED - 0 profitable, 4 loss-making]) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 196.3 Td (All 4 cities post negative net CM after fixed store costs: Bengaluru INR -1.77/order \(INR -17,815.80\); Mumbai) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 184.1 Td (INR -9.41/order \(INR -84,421.76\); Gurugram INR -50.65/order \(INR -265,379.94\); Hyderabad INR -52.14/order \(INR -263,895.88\).) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 171.9 Td (Bengaluru and Mumbai are near breakeven; Hyderabad and Gurugram drive the steepest per-order losses.) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 156.7 Td (Q3: Does free delivery increase order volume? [YES \(short-term\), FADING]) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 141.1 Td (Across all 42,000 assigned users, treatment raised night orders/user from 0.6501 to 0.7467 \(+14.85%, p=0.0\).) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 128.9 Td (However, weekly lift faded sharply from +22.37% \(W1-W4\) to +7.46% \(W5-W8\).) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 113.7 Td (Q4: Does increased order volume translate into better contribution margin? [MIXED - depends on fee) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 101.1 Td (subsidy]) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 85.5 Td (Paid/unsubsidized growth helps absorb fixed INR 2,300/night store cost \(hypothetical +20% order growth at) Tj ET
+0.82 0.85 0.90 RG 0.5 w
+44.0 34.0 m 551.0 34.0 l S
+0.39 0.45 0.55 rg
+BT /F1 7.5 Tf 44.0 22.0 Td (Zippto Night Owl | Detailed Analytics | Generated 2026-12-24) Tj ET
+BT /F1 7.5 Tf 493.0 22.0 Td (Page 2 of 3) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 4971 >>
+stream
+0.06 0.09 0.16 rg
+0 828.0 595.0 14 re f
+0.15 0.39 0.92 rg
+0 825.0 595.0 3 re f
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 786.0 Td (constant unit economics moves CM to INR -345,656.06, INR -9.82/order\). However, volume bought with unconditional) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 773.8 Td (free delivery REDUCED pre-store CM/assigned user by INR 12.48 \(p=0.0\).) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 758.6 Td (Q5: Are customers developing repeat night-order behavior? [YES \(strong repeat & overlap\)]) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 743.0 Td (85.72% of customers who ordered at night placed 2+ night orders, and 86.31% also placed daytime orders.) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 730.8 Td (Caveat: repeat behavior occurred while free delivery was active for half the cohort - unsubsidized retention) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 718.6 Td (still needs monitoring.) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 703.4 Td (Q6: What are the biggest cost drivers? [Fixed store cost + Rider payout]) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 687.8 Td (Fixed night store cost \(INR 2,060,800.00, 51.9%\) and hourly rider cost \(INR 1,701,894.00, 42.9%\) make up 94%+ of) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 675.6 Td (total operating costs; packaging is INR 205,401.00 \(5.2%\).) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 660.4 Td (Q7: What happens under higher rider costs? [Significant downside risk \(hypothetical\)]) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 644.8 Td (Holding volume & revenue constant: +10% rider cost -> INR -801,702.78 \(INR -27.32/order\); +15% -> INR -886,797.48) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 632.6 Td (\(INR -30.22/order\); +20% -> INR -971,892.18 \(INR -33.12/order\).) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 617.4 Td (Q8: What demand is expected over the next four weeks? [13,926 orders \(decreasing\)]) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 601.8 Td (Using the winning time-validated model \(Holt-Winters Seasonal ETS, holdout MAPE 3.27%, RMSE 22.29\),) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 589.6 Td (projected 28-day night demand \(2026-11-23 to 2026-12-20\) is 13,926 orders \(~497.3/day; 90% band) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 577.4 Td (12,371-15,480\).) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 562.2 Td (Q9: What actions should management take? [4 prioritized actions]) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 546.6 Td (1\) Replace unconditional free delivery with a minimum-order threshold \(e.g., INR 599+\). 2\) Rationalize) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 534.4 Td (low-density night stores & 02:00-04:00 IST hours in Hyderabad and Gurugram. 3\) Focus growth spend on) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 522.2 Td (Bengaluru and Mumbai \(near breakeven\). 4\) Audit late-night refunds \(2.72% vs 1.81% day\) and pilot rider) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 8.0 Tf 54.0 510.0 Td (order batching before scaling.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 12 Tf 44.0 486.8 Td (7. Limitations & Final Conclusion) Tj ET
+0.15 0.39 0.92 RG 1.1 w
+44.0 482.8 m 551.0 482.8 l S
+0.12 0.16 0.23 rg
+BT /F1 9.0 Tf 44.0 468.8 Td (Limitations: \(1\) 8 post-launch weeks limit long-horizon seasonality and holiday estimation. \(2\)) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.0 Tf 44.0 455.6 Td (Static fee/discount simulations do not estimate price elasticity. \(3\) Hourly fixed-cost allocation) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.0 Tf 44.0 442.4 Td (assumes an equal 25%/hour split. \(4\) Free-delivery experiment novelty fade requires a holdback) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.0 Tf 44.0 429.2 Td (test before concluding long-term habit formation.) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 413.0 Td (Final Conclusion: CONDITIONAL CONTINUE - MODIFY UNIT ECONOMICS BEFORE SCALING - Do NOT blindly shut down) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 400.4 Td (or blindly scale Night Owl. Current full-window operations lose INR 631,513.38 \(INR -21.52/order\), and) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 387.8 Td (unconditional free delivery destroys INR 12.48/assigned user in pre-store margin with fading novelty.) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 375.2 Td (However, core demand signals are strong \(85.72% repeat rate, 86.31% daytime overlap, 80.31% on-time SLA,) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 362.6 Td (Bengaluru at INR -1.77/order, 00:00-01:00 IST profitable at +INR 6.90/order\). Under static removal of free) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 350.0 Td (delivery, total night CM shifts to INR -237,663.43 - meaning targeted fee thresholds + store-hour) Tj ET
+0.12 0.16 0.23 rg
+BT /F2 8.4 Tf 44.0 337.4 Td (rationalization can plausibly test a path to profitability over the next 4-8 weeks.) Tj ET
+0.82 0.85 0.90 RG 0.5 w
+44.0 34.0 m 551.0 34.0 l S
+0.39 0.45 0.55 rg
+BT /F1 7.5 Tf 44.0 22.0 Td (Zippto Night Owl | Detailed Analytics | Generated 2026-12-24) Tj ET
+BT /F1 7.5 Tf 493.0 22.0 Td (Page 3 of 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000000231 00000 n 
+0000007599 00000 n 
+0000007735 00000 n 
+0000020315 00000 n 
+0000020451 00000 n 
+0000025474 00000 n 
+0000025610 00000 n 
+trailer
+<< /Size 11 /Root 10 0 R >>
+startxref
+25660
+%%EOF

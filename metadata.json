@@ -1,0 +1,6 @@
+{
+  "name": "Zippto Night Owl",
+  "description": "Phase 1 dataset inspection, technical architecture, and documentation blueprint for Zippto Night Owl.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

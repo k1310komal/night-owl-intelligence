@@ -1,0 +1,12 @@
+check_name,failed_rows
+pk_unique_fact_orders,0
+pk_unique_dim_customers,0
+pk_unique_dim_stores,0
+pk_unique_dim_riders,0
+pk_unique_assignments,0
+non_test_orphan_customer,0
+orphan_store,0
+orphan_rider,0
+unmatched_refund_parent,0
+unexpected_city_value,0
+store_night_spine_completeness,0
