@@ -242,7 +242,7 @@ def load_all_data() -> dict[str, Any]:
                 from src.database import db_session, fetch_dataframe
 
                 with db_session(DUCKDB_PATH, read_only=True) as con:
-                    orders_df = fetch_dataframe(con, "SELECT * FROM v_delivered_with_refunds")
+                    orders_df = fetch_dataframe(con, ""SELECT v.*, f.delivered_minutes, f.promised_minutes FROM v_delivered_with_refunds v JOIN fact_orders f ON v.order_id = f.order_id"")
                     source_mode = "DuckDB read-only (database/zippto.duckdb)"
             except Exception:
                 orders_df = None
@@ -252,7 +252,7 @@ def load_all_data() -> dict[str, Any]:
                 uri = f"file:{SQLITE_MIRROR_PATH.as_posix()}?mode=ro"
                 con = sqlite3.connect(uri, uri=True)
                 try:
-                    orders_df = pd.read_sql_query("SELECT * FROM v_delivered_with_refunds", con)
+                    orders_df = pd.read_sql_query(""SELECT v.*, f.delivered_minutes, f.promised_minutes FROM v_delivered_with_refunds v JOIN fact_orders f ON v.order_id = f.order_id"", con)
                     source_mode = "SQLite read-only mirror (database/zippto_mirror.sqlite)"
                 finally:
                     con.close()
