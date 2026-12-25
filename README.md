@@ -1,104 +1,296 @@
-# Zippto Night Owl — AI-Powered Business Analytics Platform
+# 🌙 Zippto Night Owl – AI-Powered Business Analytics Platform
 
-End-to-end data cleaning, analytical SQL database, unit economics, A/B experimentation, time-validated demand forecasting, automated PDF reporting, Hybrid RAG AI assistant, and interactive Streamlit dashboard for **Zippto Night Owl** (`2026-08-03` to `2026-11-22` IST; 56 post-launch operating nights across Bengaluru, Mumbai, Gurugram, and Hyderabad).
+**Turning midnight delivery data into smarter business decisions.**
+
+An end-to-end business analytics platform designed to evaluate the performance and profitability of Zippto's midnight grocery delivery operations (12 AM–4 AM).
+
+Combining data analytics, statistical experimentation, machine learning, interactive dashboards, and Generative AI to uncover business insights, understand customer behaviour, optimize operational costs, and support data-driven decisions.
+
+**📊 Business Analytics | 📈 Experimentation | 🤖 Hybrid RAG | 🔮 Demand Forecasting**
 
 ---
 
-## 1. Business Problem
-Zippto launched midnight grocery delivery (**00:00–04:00 IST**) across 16 stores in four cities alongside an A/B free-delivery experiment (**42,000 assigned users**). Leadership needed verified answers on data quality, night vs day profitability, free-delivery incrementality, customer repeat behavior, near-term demand, and whether to scale, modify, or discontinue midnight delivery.
+## 🚀 Live Demo
 
-## 2. Project Objectives
-- Clean and reconcile raw order, refund, customer, rider, store, cost, and experiment datasets.
-- Build a reproducible analytical database (`DuckDB` + read-only `SQLite` mirror) answering all **12 mandatory business questions**.
-- Quantify unit economics (including zero-order store-nights), experiment lift, statistical significance, and novelty fade.
-- Validate 4-week night demand forecasts chronologically (no random split) and simulate hypothetical cost/volume/fee scenarios.
-- Deliver an interactive 8-page Streamlit dashboard, a grounded AI Business Assistant, and automated Executive/Detailed PDF reports.
+- **Live Application:** [Zippto Night Owl](https://night-owl-intelligence.up.railway.app/)
+- **GitHub Repository:** [night-owl-intelligence](https://github.com/k1310komal/night-owl-intelligence)
 
-## 3. Technology Stack
-- **Analytics & Data Engineering:** Python 3.11+, Pandas, NumPy, DuckDB (with read-only SQLite mirror fallback), SciPy, Statsmodels, Scikit-learn
-- **Dashboard & Visualization:** Streamlit, Plotly (plus React + Vite + Recharts interactive web preview)
-- **AI Business Assistant:** Deterministic read-only SQL engine + Hybrid RAG (BM25 + sublinear TF-IDF cosine + RRF) + optional configurable LLM (Cloud Gemini/OpenAI via Streamlit Secrets, or local Ollama + Llama 3.2)
-- **Reporting:** ReportLab (with built-in pure-stdlib PDF 1.4 fallback)
-- **Quality:** `unittest` (57 automated checks across Phases 2–7)
+## 🎯 Business Problem
 
-## 4. Key Features
-- **8-Page Streamlit Dashboard (`app.py`, `dashboard.py`):** Executive Overview (with CFO verdict & PDF downloads), Data Quality, Orders & Revenue, Unit Economics (incl. Scenarios 1–4), Customer Analytics, Experiment Analysis, Demand Forecasting (model comparison + city-wise 28-day forecasts), and live AI Business Assistant.
-- **Global Interactive Filters:** Date range (IST), city, hour range, night/day, and experiment group with CSV downloads and filter reset.
-- **12 Mandatory + Bonus + Open-Ended AI Assistant:** Read-only SQL validation (`src/sql_safety.py`), follow-up context tracking, strategic Phase 7 recommendations, CFO summary, and honest off-topic/missing-data guardrails.
-- **Downloadable CFO PDF Reports:** `Zippto_Executive_Summary_Report.pdf` and `Zippto_Detailed_Analytics_Report.pdf`.
+Zippto launched a midnight grocery delivery service across four cities, operating between 12 AM and 4 AM.
 
-## 5. Key Verified Findings
-- **Delivered orders (post-cleaning, 16 weeks):** `316,981` (`3,702` duplicates removed; `102,224` legacy UTC rows converted to IST).
-- **Night vs Day profitability (post-launch):** Night **`-₹21.52/order`** (`-₹631,513.38` total across `29,343` orders and `896` store-nights) vs Day **`+₹97.17/order`** pre-store.
-- **Best / Worst night cities:** Bengaluru **`-₹1.77/order`** (closest to breakeven) · Hyderabad **`-₹52.14/order`** (steepest loss).
-- **Free-delivery experiment:** `+14.85%` orders/user lift (`0.7467` vs `0.6501`, `p=0.0`), but pre-store CM/user fell **`-₹12.48`** (`p=0.0`) and lift faded from `+22.37%` (W1–W4) to `+7.46%` (W5–W8).
-- **4-week night demand forecast:** **`13,926` orders** (Holt-Winters Seasonal ETS; 14-day chronological holdout MAE `16.08`, RMSE `22.29`, MAPE `3.27%`; 90% CI `12,371–15,480`).
-- **CFO Verdict:** **`CONDITIONAL CONTINUE — MODIFY UNIT ECONOMICS BEFORE SCALING`** (`Mixed Evidence`).
+The business needs to understand:
 
-## 6. Architecture & Folder Structure
+- Is midnight delivery actually profitable?
+- Which cities generate the highest losses?
+- Does free delivery encourage customers to order more?
+- Are customers developing repeat night-order habits?
+- How do rider and operating costs affect profitability?
+- What will future night-time demand look like?
+
+This project investigates these questions using dataset-driven calculations, statistical methods, forecasting, and AI-powered business insights.
+
+## ✨ Key Features
+
+### 📊 1. Interactive Business Dashboard
+
+- Executive overview with important business KPIs.
+- City-wise and time-wise performance.
+- Night vs day order comparisons.
+- Revenue and profitability analysis.
+- Customer segmentation and repeat-order behaviour.
+- Interactive filters and visualizations.
+
+### 💰 2. Unit Economics & Profitability
+
+- Net GMV and revenue analysis.
+- Rider, packaging, and store operating costs.
+- Contribution margin and margin per order.
+- City-wise and hourly profitability.
+- Rider cost increase scenarios (+10%, +15%, +20%).
+
+### 🧪 3. A/B Experiment Analysis
+
+- Treatment vs control comparison.
+- Free delivery impact on night orders.
+- Orders per assigned user.
+- Statistical significance and confidence intervals.
+- Customer behaviour and business impact.
+
+### 👥 4. Customer Analytics
+
+- Night-only and day-only customers.
+- Customers ordering during both periods.
+- Repeat purchase analysis.
+- Customer order frequency.
+- Customer behaviour insights.
+
+### 🔮 5. Demand Forecasting
+
+- Four-week night demand forecast.
+- Historical vs predicted demand.
+- Forecast evaluation metrics.
+- City-wise forecasts where supported by the data.
+
+### 🤖 6. AI Business Assistant
+
+Ask business questions in natural language and receive data-grounded answers.
+
+- Hybrid RAG using FAISS and BM25.
+- Semantic search and keyword retrieval.
+- Read-only natural-language-to-SQL with safety validation.
+- DuckDB-powered numerical answers.
+- Conversational memory and follow-up questions.
+- Answers to all 12 mandatory business questions.
+- Bonus and open-ended dataset questions.
+- Source and calculation transparency.
+- Local LLM execution using Ollama and Llama 3.2.
+
+### 📄 7. Automated Business Reports
+
+- Executive summary reports.
+- Detailed business analytics reports.
+- CFO-ready business insights.
+- PDF report generation.
+- Data-backed recommendations.
+
+## 🛠️ Technology Stack
+
+| Category                 | Technologies                                                                            |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| **Languages**            | Python, TypeScript, SQL                                                                 |
+| **Data & Analytics**     | Pandas, NumPy, SciPy, Statsmodels, Scikit-learn                                         |
+| **Databases**            | DuckDB, SQLite                                                                          |
+| **Dashboard**            | Streamlit, Plotly                                                                       |
+| **Web App Frontend**     | React, Vite, Tailwind CSS, Recharts                                                     |
+| **Web App Backend**      | Node.js, Express, tsx                                                                   |
+| **AI / Retrieval**       | Hybrid RAG, FAISS, BM25, Embeddings, Ollama, Read-only NL-to-SQL with safety validation |
+| **Testing & Deployment** | unittest, Git, GitHub, Railway                                                          |
+
+## 🏗️ Project Architecture
+
 ```text
-Zippto_Night_Owl/
-├── app.py                     # Main Streamlit Cloud entrypoint (8-page dashboard)
-├── dashboard.py               # Reusable Streamlit page renderers, filters & LLM resolver
-├── requirements.txt           # Streamlit Community Cloud compatible dependencies
-├── .streamlit/
-│   ├── config.toml            # Theme, headless server & XSRF settings
-│   └── secrets.toml.example   # Safe template for optional Cloud LLM / local Ollama keys
-├── .gitignore                 # Excludes secrets, .env, venvs, caches & temp artifacts
-├── server.ts                  # Optional Express backend for the React preview (/api/*)
-├── assets/styles.css          # Light SaaS theme + navy sidebar styling
-├── database/                  # schema.sql, db_manager.py, docs & zippto_mirror.sqlite
-├── data/processed/            # Cleaned analytical CSV tables & 896-row store-night spine
-├── sql/                       # Q01–Q12 & analytical SQL files
-├── src/                       # Cleaning, DB, Phase 4 analytics, Hybrid RAG, SQL safety,
-│                              # AI assistant, Phase 7 forecasting & PDF report modules
-├── scripts/                   # Phase 3/4 runners & safe CLI assistant bridge
-├── reports/                   # Data quality, SQL outputs, Phase 4 JSON & Phase 7 JSON/PDFs
-├── docs/                      # Dashboard, AI Assistant, Forecasting, Insights & Report docs
-└── tests/                     # 57 automated unit tests across Phases 2–7
+                 BUSINESS DATA
+                       |
+                       v
+             DATA CLEANING & VALIDATION
+                       |
+                       v
+                DUCKDB DATABASE
+                       |
+                       v
+              BUSINESS ANALYTICS
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+      Customer     Experiment    Profitability
+      Analytics    Analysis      Analysis
+          |            |            |
+          +------------+------------+
+                       |
+                       v
+              DEMAND FORECASTING
+                       |
+             +---------+---------+
+             |                   |
+             v                   v
+       STREAMLIT DASHBOARD    HYBRID RAG
+                                  |
+                            FAISS + BM25
+                                  |
+                           BUSINESS CONTEXT
+                                  |
+                           READ-ONLY NL-to-SQL
+                                  |
+                                  v
+                         AI BUSINESS ASSISTANT
 ```
 
-## 7. Installation & Run Locally
+## 📌 Mandatory Business Questions
+
+The platform addresses 12 key business questions:
+
+1. How many delivered orders remain after cleaning across all 16 weeks?
+2. What is the city-wise net GMV since launch?
+3. What percentage of orders occur at night?
+4. How do night and day AOV and GMV compare?
+5. What is the night vs day on-time delivery rate?
+6. How does contribution margin per order compare between night and day?
+7. Which city has the most negative night contribution margin per order?
+8. What is the night repeat customer rate?
+9. How does the refund rate compare between night and day?
+10. How many duplicate order rows were removed?
+11. How many raw records contain UTC timestamps?
+12. Does free delivery increase night orders per assigned user?
+
+The AI assistant also supports bonus questions and open-ended natural-language questions using the actual dataset schema and verified calculations.
+
+## 🧠 AI Business Assistant – How It Works
+
+### Hybrid Retrieval (RAG)
+
+- **FAISS:** Semantic similarity search.
+- **BM25:** Keyword-based retrieval.
+- **Embeddings:** Represent business documentation for semantic retrieval.
+- **Reciprocal Rank Fusion:** Combines results from semantic and keyword retrieval.
+
+### Data Querying
+
+- Understands natural-language business questions.
+- Uses read-only SQL with safety validation.
+- Queries DuckDB for numerical calculations.
+- Reuses verified analytics modules for statistical and forecasting questions.
+- Explains results using retrieved business context and calculated values.
+
+The LLM explains results, while numerical answers come from database queries and verified calculations—not invented by the language model.
+
+## ⚙️ Run Locally
+
+### 1. Clone the repository
+
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
-cd Zippto_Night_Owl
-python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
+git clone https://github.com/k1310komal/night-owl-intelligence.git
+cd night-owl-intelligence
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-# Optional: materialize local DuckDB database (app also supports read-only SQLite mirror / CSVs)
-python3 -m src.database --init
+### 4. Configure the local AI model
 
-# Run the 8-page Streamlit dashboard
+Install [Ollama](https://ollama.com/) and pull the configured model:
+
+```bash
+ollama pull llama3.2:3b
+```
+
+Make sure Ollama is running and the model is available locally.
+
+### 5. Run the application
+
+```bash
 streamlit run app.py
 ```
 
-### Optional LLM Configuration
-- **Local Development (Ollama + Llama 3.2):** Set `LLM_PROVIDER="ollama"`, `OLLAMA_HOST="http://localhost:11434"`, and `OLLAMA_MODEL="llama3.2"` in `.streamlit/secrets.toml` (copied from `.streamlit/secrets.toml.example`) or environment variables.
-- **Streamlit Community Cloud:** Add `GEMINI_API_KEY` (or `OPENAI_API_KEY`) in **App Settings → Secrets**. **Never commit real keys to GitHub.**
-- **No LLM configured:** The entire dashboard and deterministic SQL / Phase 4 / Phase 7 / Hybrid RAG chatbot still work with zero errors.
+## 🚂 Deployment – Railway
 
-## 8. Run Automated Tests
-```bash
-python3 -m unittest discover -s tests -v
-```
+The application is deployed using **Railway** and connected to the GitHub repository.
 
-## 9. Deployment URLs & Status
-- **GitHub Repository URL:** *Pending your push (connect via the GitHub button or `git remote add origin ...`)*
-- **Live Streamlit Community Cloud URL:** *Pending your Streamlit Cloud deployment (`https://share.streamlit.io/`, main file: `app.py`)*
-- **AI Studio Preview (Dev):** https://ais-dev-4jaiujelezofmlyhssbcgz-509628157585.asia-southeast1.run.app
+**Live URL:** [https://night-owl-intelligence.up.railway.app/](https://night-owl-intelligence.up.railway.app/)
 
-## 10. Updating the Live App via GitHub
-1. Edit code or regenerate reports (`python3 -m src.phase7_analytics && python3 -m src.pdf_reports`).
-2. Run tests: `python3 -m unittest discover -s tests -v`.
-3. Commit and push to your connected GitHub branch — Streamlit Community Cloud automatically rebuilds and redeploys.
+Deployment workflow:
 
-## 11. Screenshots
-- Add desktop and mobile screenshots under `assets/screenshots/` after your first live Streamlit Community Cloud deployment.
+1. Push the latest project changes to GitHub.
+2. Connect the GitHub repository to Railway.
+3. Configure the application service and required environment variables.
+4. Set the appropriate build and start commands.
+5. Deploy the application.
+6. Verify the public Railway URL.
 
-## 12. Limitations & Future Improvements
-- Post-launch window covers 8 weeks (56 nights); longer seasonality (festivals, weather) is unobserved.
-- Dataset lacks SKU-level baskets, payment methods, marketing spend, refund reason codes, and rider shift hours.
-- Static fee-removal scenarios do not model customer price elasticity or churn.
-- Streamlit Cloud ephemeral storage does not persist user chat history across restarts; add an external store if multi-user persistence is needed.
-- Files `data/processed/cleaned_delivered_orders.csv` (55 MB), `cleaned_orders.csv` (58 MB), and `database/zippto_mirror.sqlite` (78 MB) are under GitHub's 100 MB limit (above GitHub's 50 MB warning); consider Git LFS or Parquet conversion in future iterations for faster clones.
+### Deployment Notes
+
+- Store API keys and credentials in Railway environment variables.
+- Never commit secrets to GitHub.
+- Ensure the application listens on the port provided by Railway through the `PORT` environment variable.
+- Verify that required datasets, database files, and runtime assets are available.
+- Local Ollama execution is not automatically available on Railway. Configure a reachable model service or supported hosted LLM provider if the deployed chatbot requires an LLM.
+
+## 📊 Business Value
+
+This platform helps management:
+
+- Evaluate whether midnight delivery is financially sustainable.
+- Identify profitable and loss-making cities.
+- Understand customer ordering patterns.
+- Measure the impact of free delivery.
+- Explore operational cost scenarios.
+- Anticipate future demand.
+- Make evidence-based business decisions.
+
+## 🔍 Important Methodology
+
+- Night operations are defined as 12 AM to 4 AM IST.
+- Night service launch date: 28 September 2026.
+- Applicable operational metrics use cleaned delivered orders.
+- Experiment analysis retains zero-order assigned users in the denominator.
+- Store-night operating costs are included even when a store has zero orders.
+- Numerical AI answers are grounded in database queries and verified analytics.
+- Actual historical results are distinguished from hypothetical business scenarios.
+- Missing or unsupported data is identified rather than replaced with assumptions.
+
+## 🔮 Future Improvements
+
+- More advanced forecasting models.
+- Additional LLM provider integrations, if required.
+- Automated business alerts.
+- Real-time data pipeline integration.
+- Enhanced operational recommendations.
+
+## 👩‍💻 Author
+
+**Komal Suresh**
+BE Computer Science and Engineering
+
+Interested in Data Analytics, Artificial Intelligence, and Software Development.
+
+---
+
+**🌙 From midnight data to meaningful business decisions.**
+
+*Built with Python, SQL, Analytics & AI.*
