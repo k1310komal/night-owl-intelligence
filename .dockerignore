@@ -1,0 +1,38 @@
+# Version control & local secrets
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Node / frontend build outputs (rebuilt inside Docker)
+node_modules
+dist
+build
+coverage
+npm-debug.log*
+
+# Python environments & caches
+venv
+.venv
+env
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Raw & intermediate CSVs (SQLite mirror database/zippto_mirror.sqlite is used directly)
+data/raw
+data/processed
+
+# Keep build context lean (skip large downloadable zips except cleaned-data backup)
+public/downloads/Zippto_Night_Owl_Project.zip
+public/downloads/Zippto_Night_Owl_Streamlit.zip
+public/downloads/Zippto_Night_Owl_SQL_And_Reports.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log

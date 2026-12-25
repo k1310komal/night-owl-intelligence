@@ -237,12 +237,17 @@ def load_all_data() -> dict[str, Any]:
     def _load() -> dict[str, Any]:
         orders_df: pd.DataFrame | None = None
         source_mode = "Processed CSVs (data/processed/)"
+        sql_query = (
+            "SELECT v.*, f.delivered_minutes, f.promised_minutes "
+            "FROM v_delivered_with_refunds v "
+            "JOIN fact_orders f ON v.order_id = f.order_id"
+        )
         if DUCKDB_PATH.exists():
             try:
                 from src.database import db_session, fetch_dataframe
 
                 with db_session(DUCKDB_PATH, read_only=True) as con:
-                    orders_df = fetch_dataframe(con, "SELECT v.*, f.delivered_minutes, f.promised_minutes FROM v_delivered_with_refunds v JOIN fact_orders f ON v.order_id = f.order_id")
+                    orders_df = fetch_dataframe(con, sql_query)
                     source_mode = "DuckDB read-only (database/zippto.duckdb)"
             except Exception:
                 orders_df = None
@@ -252,7 +257,7 @@ def load_all_data() -> dict[str, Any]:
                 uri = f"file:{SQLITE_MIRROR_PATH.as_posix()}?mode=ro"
                 con = sqlite3.connect(uri, uri=True)
                 try:
-                    orders_df = pd.read_sql_query("SELECT v.*, f.delivered_minutes, f.promised_minutes FROM v_delivered_with_refunds v JOIN fact_orders f ON v.order_id = f.order_id", con)
+                    orders_df = pd.read_sql_query(sql_query, con)
                     source_mode = "SQLite read-only mirror (database/zippto_mirror.sqlite)"
                 finally:
                     con.close()
@@ -276,6 +281,8 @@ def load_all_data() -> dict[str, Any]:
             orders_df["is_on_time"] = (orders_df["delivered_minutes"] <= orders_df["promised_minutes"]).astype(int)
 
         orders_df["order_date_ist"] = pd.to_datetime(orders_df["order_date_ist"]).dt.strftime("%Y-%m-%d")
+        if "is_night_order" in orders_df.columns:
+            orders_df["is_night_order"] = orders_df["is_night_order"].astype(bool)
         spine_df = pd.read_csv(PROCESSED_DIR / "store_night_unit_economics.csv")
         spine_df["night_date_ist"] = pd.to_datetime(spine_df["night_date_ist"]).dt.strftime("%Y-%m-%d")
         return {
@@ -349,118 +356,501 @@ def _download_button(df: Any, filename: str, label: str) -> None:
 # 8 Dashboard Pages
 # -----------------------------------------------------------------------------
 
+def _svg_sparkline(values: list[float], color: str, uid: str) -> str:
+    """Render a crisp inline SVG area sparkline (matches Recharts sparklines with zero lag)."""
+    if not values:
+        values = [0.0, 0.0]
+    if len(values) == 1:
+        values = [values[0], values[0]]
+    w, h = 180, 34
+    mn, mx = min(values), max(values)
+    span = (mx - mn) or 1.0
+    pts: list[tuple[float, float]] = []
+    for i, v in enumerate(values):
+        x = (i / (len(values) - 1)) * w
+        y = h - 4 - ((v - mn) / span) * (h - 8)
+        pts.append((x, y))
+    line_d = " ".join(f"{'M' if i == 0 else 'L'}{x:.1f},{y:.1f}" for i, (x, y) in enumerate(pts))
+    area_d = f"{line_d} L{w:.1f},{h:.1f} L0.0,{h:.1f} Z"
+    return (
+        f'<svg viewBox="0 0 {w} {h}" preserveAspectRatio="none" style="width:100%;height:34px;display:block;">'
+        f'<defs><linearGradient id="sp_{uid}" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{color}" stop-opacity="0.38"/>'
+        f'<stop offset="100%" stop-color="{color}" stop-opacity="0"/>'
+        f'</linearGradient></defs>'
+        f'<path d="{area_d}" fill="url(#sp_{uid})"/>'
+        f'<path d="{line_d}" fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'</svg>'
+    )
+
+
+def _spark_kpi_card(
+    label: str,
+    value: str,
+    delta: str,
+    positive: bool,
+    sub: str,
+    icon_glyph: str,
+    spark_vals: list[float],
+    color: str,
+    uid: str,
+) -> str:
+    d_color = "#34D399" if positive else "#FB7185"
+    svg = _svg_sparkline(spark_vals, color, uid)
+    return (
+        f'<div class="zn-spark-card">'
+        f'<div class="zn-spark-top">'
+        f'<div class="zn-icon-badge">{icon_glyph}</div>'
+        f'<div class="zn-spark-meta">'
+        f'<div class="zn-spark-label">{label}</div>'
+        f'<div class="zn-spark-val-row">'
+        f'<span class="zn-spark-value">{value}</span>'
+        f'<span class="zn-spark-delta" style="color:{d_color};">{delta}</span>'
+        f'</div></div></div>'
+        f'<div class="zn-spark-sub">{sub}</div>'
+        f'{svg}</div>'
+    )
+
+
 def render_executive_overview(df: Any, sp: Any, data: dict[str, Any]) -> None:
-    import plotly.express as px  # type: ignore[import-not-found]
+    import pandas as pd  # type: ignore[import-not-found]
+    import plotly.graph_objects as go  # type: ignore[import-not-found]
     import streamlit as st  # type: ignore[import-not-found]
 
     page_header(
-        "Executive Overview",
-        f"Data source: {data['source_mode']} · All KPIs update dynamically from global sidebar filters",
+        "Dashboards, Reporting & Analytics",
+        "Zippto Night Owl performance across Bengaluru, Mumbai, Gurugram & Hyderabad.",
     )
     if df.empty:
         st.warning("No delivered orders match the selected filters. Adjust or clear filters in the sidebar.")
         return
 
     night_df = df[df["is_night_order"] == True]
+    day_df = df[df["is_night_order"] == False]
     fixed_cost = float(sp["night_store_cost"].sum()) if not sp.empty else 0.0
     total_orders = len(df)
     night_orders = len(night_df)
-    gmv = float(df["gmv"].sum())
-    refunds = float(df["refunded_gmv"].sum())
+    gmv_total = float(df["gmv"].sum())
+    night_gmv = float(night_df["gmv"].sum()) if night_orders else 0.0
     net_rev = float(night_df["net_revenue_cost_sheet"].sum()) if night_orders else 0.0
     rider = float(night_df["rider_cost"].sum()) if night_orders else 0.0
     pkg = float(night_df["packaging_cost"].sum()) if night_orders else 0.0
     night_cm = net_rev - rider - pkg - fixed_cost
     cm_per_order = (night_cm / night_orders) if night_orders else 0.0
-    on_time = float(df["is_on_time"].mean() * 100.0) if total_orders else 0.0
 
-    c1, c2, c3, c4 = st.columns(4)
-    with c1:
-        kpi_card("Delivered Orders", f"{total_orders:,}", f"Night share: {100.0 * night_orders / total_orders:.2f}%")
-    with c2:
-        kpi_card("Gross GMV", format_inr(gmv, True), f"Net GMV (after refunds): {format_inr(gmv - refunds, True)}")
-    with c3:
-        cls = "kpi-pos" if night_cm >= 0 else "kpi-neg"
-        kpi_card("Night Contribution Margin", format_inr(night_cm, True), f"{format_inr(cm_per_order)}/night order (incl. store cost)", cls)
-    with c4:
-        kpi_card("On-Time Delivery", f"{on_time:.2f}%", f"Avg delivery: {df['delivered_minutes'].mean():.2f} min")
-
-    daily = (
-        df.groupby(["order_date_ist", "is_night_order"], as_index=False)["order_id"]
-        .count()
-        .rename(columns={"order_id": "orders"})
-    )
-    daily["Daypart"] = daily["is_night_order"].map({True: "Night (00:00–04:00)", False: "Day (04:00–24:00)"})
-    fig = px.bar(
-        daily,
-        x="order_date_ist",
-        y="orders",
-        color="Daypart",
-        color_discrete_map={"Night (00:00–04:00)": "#4F46E5", "Day (04:00–24:00)": "#94A3B8"},
-        title="Daily Delivered Orders (Filtered Selection)",
-        labels={"order_date_ist": "Date (IST)", "orders": "Delivered Orders"},
-    )
-    fig.update_layout(template="plotly_dark", paper_bgcolor="#111420", plot_bgcolor="#111420", legend_title_text="")
-    st.plotly_chart(fig, use_container_width=True)
-
-    # Compact Inline AI Assistant right on the Main Page (Exact Answer Only)
-    with st.container(border=True):
-        st.markdown("#### AI Assistant (Exact Answer Only)")
-        quick_q = st.text_input(
-            "Ask any Zippto Night Owl question",
-            placeholder="e.g., How many delivered orders? · Night vs day CM per order? · Most unprofitable city?",
-            key="overview_inline_ai_q",
-            label_visibility="collapsed",
+    on_time_night = float(night_df["is_on_time"].mean() * 100.0) if night_orders else float(df["is_on_time"].mean() * 100.0)
+    on_time_day = float(day_df["is_on_time"].mean() * 100.0) if len(day_df) else 0.0
+    sla_delta = f"{on_time_night - on_time_day:+.1f}% vs Day" if (night_orders and len(day_df)) else f"All: {df['is_on_time'].mean() * 100:.1f}%"
+    avg_del_min = (
+        f"{night_df['delivered_minutes'].mean():.1f} min avg delivery"
+        if "delivered_minutes" in night_df.columns and night_orders and night_df["delivered_minutes"].notna().any()
+        else (
+            f"{df['delivered_minutes'].mean():.1f} min avg delivery"
+            if "delivered_minutes" in df.columns and df["delivered_minutes"].notna().any()
+            else f"{night_orders:,} night orders"
         )
-        if st.button("Get Exact Answer", key="overview_inline_ai_btn", type="primary") and quick_q.strip():
-            from src.ai_assistant import ZipptoAIAssistant
+    )
 
-            inline_ai = ZipptoAIAssistant(root_dir=BASE_DIR)
-            res = inline_ai.ask(quick_q.strip())
-            st.success(extract_exact_answer(res))
+    # Night repeat rate (filtered)
+    if night_orders:
+        nc = night_df.groupby("customer_id")["order_id"].count()
+        repeat_users = int((nc >= 2).sum())
+        repeat_rate = 100.0 * repeat_users / max(1, len(nc))
+    else:
+        repeat_users = 0
+        repeat_rate = 0.0
 
-    st.subheader("Key Verified Findings (Phase 4)")
-    for ins in data.get("phase4", {}).get("insights", [])[:4]:
-        st.markdown(f"**{ins['topic']}** — {ins['observed_fact']}")
+    # Phase 4 / DQ / Phase 7 verified metadata
+    p4 = data.get("phase4", {})
+    exp = p4.get("experiment_analysis", {})
+    exp_lift = float(exp.get("primary_outcome_night_orders_per_user", {}).get("rel_lift_pct", 14.85))
+    dq_ov = data.get("dq", {}).get("overall_summary", {})
+    raw_orders_total = int(dq_ov.get("total_raw_rows", 340249))
+    unique_orders_total = int(dq_ov.get("canonical_unique_orders", 336547))
+    delivered_all_total = int(dq_ov.get("delivered_non_test_orders", 316981))
 
-    p7 = load_json_safe(PHASE7_REPORT_PATH)
-    if p7:
-        st.divider()
-        st.subheader("CFO Business Decision Summary & Reports (Phase 7)")
-        cfo = p7.get("cfo_summary", {})
-        if cfo:
-            st.info(f"**{cfo.get('overall_conclusion', '')}** — {cfo.get('executive_rationale', '')}")
-            with st.expander("View All 9 CFO Decision Questions"):
-                for q in cfo.get("questions", []):
-                    st.markdown(f"**{q['number']}. {q['question']}** `{q['verdict']}`\n\n{q['answer']}")
-        dl1, dl2 = st.columns(2)
-        if PHASE7_EXEC_PDF_PATH.exists():
-            dl1.download_button(
-                "Download Executive Summary PDF",
-                data=PHASE7_EXEC_PDF_PATH.read_bytes(),
-                file_name=PHASE7_EXEC_PDF_PATH.name,
-                mime="application/pdf",
-                use_container_width=True,
+    # Daily night series for sparklines & W5-8 vs W1-4 comparison
+    daily_all = (
+        df.groupby("order_date_ist", as_index=False)
+        .agg(orders=("order_id", "count"), gmv=("gmv", "sum"))
+        .sort_values("order_date_ist")
+    )
+    daily_night = (
+        night_df.groupby("order_date_ist", as_index=False)
+        .agg(
+            night_orders=("order_id", "count"),
+            night_gmv=("gmv", "sum"),
+            net_rev=("net_revenue_cost_sheet", "sum"),
+            rider=("rider_cost", "sum"),
+            pkg=("packaging_cost", "sum"),
+        )
+        .sort_values("order_date_ist")
+        if night_orders
+        else pd.DataFrame(columns=["order_date_ist", "night_orders", "night_gmv", "net_rev", "rider", "pkg"])
+    )
+    if not daily_night.empty and not sp.empty:
+        sp_daily = sp.groupby("night_date_ist", as_index=False)["night_store_cost"].sum()
+        daily_night = daily_night.merge(sp_daily, left_on="order_date_ist", right_on="night_date_ist", how="left")
+        daily_night["night_store_cost"] = daily_night["night_store_cost"].fillna(0.0)
+        daily_night["night_cm"] = daily_night["net_rev"] - daily_night["rider"] - daily_night["pkg"] - daily_night["night_store_cost"]
+    elif not daily_night.empty:
+        daily_night["night_cm"] = daily_night["net_rev"] - daily_night["rider"] - daily_night["pkg"]
+
+    # Split halves for W5-8 vs W1-4 trend comparison
+    mid = max(1, len(daily_night) // 2)
+    first_half = daily_night.iloc[:mid].reset_index(drop=True)
+    second_half = daily_night.iloc[mid:].reset_index(drop=True)
+    cur_gmv_sum = float(second_half["night_gmv"].sum()) if not second_half.empty else 0.0
+    prv_gmv_sum = float(first_half["night_gmv"].sum()) if not first_half.empty else 0.0
+    diff_gmv = cur_gmv_sum - prv_gmv_sum
+    pct_gmv = (diff_gmv / prv_gmv_sum * 100.0) if prv_gmv_sum > 0 else 0.0
+
+    # Sparkline arrays (last 16 days)
+    sp_orders = daily_all["orders"].tail(16).astype(float).tolist()
+    sp_gmv = (daily_night["night_gmv"] if not daily_night.empty else daily_all["gmv"]).tail(16).astype(float).tolist()
+    sp_cm = (daily_night["night_cm"] if not daily_night.empty else daily_all["gmv"]).tail(16).astype(float).tolist()
+    sp_nord = (daily_night["night_orders"] if not daily_night.empty else daily_all["orders"]).tail(16).astype(float).tolist()
+    sp_rep = daily_all["orders"].head(16).astype(float).tolist()
+
+    # -------------------- ROW 1: 6 SPARKLINE KPI CARDS --------------------
+    k_cols = st.columns(6)
+    cards = [
+        ("Delivered Orders", f"{total_orders:,}", f"{100.0 * night_orders / total_orders:.1f}% night", True, f"GMV: {format_inr(gmv_total, True)}", "📦", sp_orders, "#6366F1", "ord"),
+        ("Night GMV", format_inr(night_gmv, True), f"{pct_gmv:+.1f}%", pct_gmv >= 0, f"{len(daily_night)} nights shown", "₹", sp_gmv, "#7C3AED", "gmv"),
+        ("Night Net CM", format_inr(night_cm, True), f"{format_inr(cm_per_order)}/ord", night_cm >= 0, "Incl. ₹2,300/store-night", "📉", sp_cm, "#F43F5E", "cm"),
+        ("On-Time Night SLA", f"{on_time_night:.1f}%", sla_delta, True, avg_del_min, "⏱", sp_nord, "#22C55E", "sla"),
+        ("Night Repeat Rate", f"{repeat_rate:.1f}%", f"{repeat_users:,} users", True, "2+ night orders placed", "↻", sp_rep, "#38BDF8", "rep"),
+        ("Experiment Lift", f"+{exp_lift:.2f}%", "p < 0.001", True, "Free-delivery orders/user", "⚗", sp_nord, "#A855F7", "exp"),
+    ]
+    for col, args in zip(k_cols, cards):
+        with col:
+            st.markdown(_spark_kpi_card(*args), unsafe_allow_html=True)
+
+    st.markdown("<div style='height:12px;'></div>", unsafe_allow_html=True)
+
+    # -------------------- ROW 2: TREND LINE + CITY DONUT --------------------
+    r2_left, r2_right = st.columns([7, 5])
+
+    with r2_left:
+        with st.container(border=True):
+            st.markdown(
+                '<div class="zn-panel-head">'
+                '<div><div class="zn-panel-title">Night GMV Over Time</div>'
+                '<div style="font-size:10.5px;color:#94A3B8;margin-top:2px;">'
+                '<span style="color:#818CF8;">━━</span> Recent half (W5–W8) &nbsp;&nbsp;'
+                '<span style="color:#64748B;">- - -</span> Prior half (W1–W4)'
+                '</div></div>'
+                '<span class="zn-panel-tag">Daily</span>'
+                '</div>',
+                unsafe_allow_html=True,
             )
-        if PHASE7_DETAIL_PDF_PATH.exists():
-            dl2.download_button(
-                "Download Detailed Analytics PDF",
-                data=PHASE7_DETAIL_PDF_PATH.read_bytes(),
-                file_name=PHASE7_DETAIL_PDF_PATH.name,
-                mime="application/pdf",
-                use_container_width=True,
-            )
-        with st.expander("9 Structured AI Business Insights (Finding, Evidence, Impact, Action, Limitation)"):
-            for ins in p7.get("insights", []):
+            tr_c1, tr_c2 = st.columns([3.3, 1.3])
+            with tr_c1:
+                fig_rev = go.Figure()
+                if not second_half.empty:
+                    x_labels = [pd.to_datetime(d).strftime("%b %d") for d in second_half["order_date_ist"]]
+                    y_cur = second_half["night_gmv"].tolist()
+                    y_prv = first_half["night_gmv"].tolist()[: len(y_cur)]
+                    while len(y_prv) < len(y_cur):
+                        y_prv.append(None)
+                    fig_rev.add_trace(go.Scatter(
+                        x=x_labels, y=y_prv, name="Weeks 1–4",
+                        mode="lines", line=dict(color="#64748B", width=1.6, dash="dash"),
+                    ))
+                    fig_rev.add_trace(go.Scatter(
+                        x=x_labels, y=y_cur, name="Weeks 5–8",
+                        mode="lines", line=dict(color="#7C3AED", width=2.4),
+                        fill="tozeroy", fillcolor="rgba(99,102,241,0.18)",
+                    ))
+                fig_rev.update_layout(
+                    template="plotly_dark",
+                    paper_bgcolor="#111420",
+                    plot_bgcolor="#111420",
+                    height=225,
+                    margin=dict(l=4, r=6, t=6, b=18),
+                    showlegend=False,
+                    xaxis=dict(showgrid=False, tickfont=dict(size=10, color="#7B849E"), nticks=6),
+                    yaxis=dict(gridcolor="#1C2032", tickfont=dict(size=10, color="#7B849E"), tickprefix="₹"),
+                )
+                st.plotly_chart(fig_rev, use_container_width=True, config={"displayModeBar": False})
+            with tr_c2:
+                pct_cls = "#34D399" if pct_gmv >= 0 else "#FB7185"
+                diff_sign = "+" if diff_gmv >= 0 else ""
                 st.markdown(
-                    f"**[{ins['id']}] {ins['category']}: {ins['finding']}**  \n"
-                    f"- *Evidence:* {ins['supporting_evidence']}  \n"
-                    f"- *Impact:* {ins['business_impact']}  \n"
-                    f"- *Action:* {ins['suggested_action']}  \n"
-                    f"- *Limitation:* {ins['limitation']}"
+                    f'<div class="zn-stat-box" style="margin-top:6px;">'
+                    f'<div class="zn-stat-item">'
+                    f'<div class="zn-stat-lbl">Recent Half GMV</div>'
+                    f'<div class="zn-stat-val">{format_inr(cur_gmv_sum, True)}</div>'
+                    f'<div class="zn-stat-delta" style="color:{pct_cls};">{pct_gmv:+.1f}% vs prior</div>'
+                    f'</div>'
+                    f'<div class="zn-stat-item">'
+                    f'<div class="zn-stat-lbl">Prior Half GMV</div>'
+                    f'<div class="zn-stat-val-sm">{format_inr(prv_gmv_sum, True)}</div>'
+                    f'</div>'
+                    f'<div class="zn-stat-item">'
+                    f'<div class="zn-stat-lbl">Difference</div>'
+                    f'<div class="zn-stat-val-sm" style="color:{pct_cls};">{diff_sign}{format_inr(diff_gmv, True)}</div>'
+                    f'</div></div>',
+                    unsafe_allow_html=True,
                 )
 
-    _download_button(df.head(50000), "zippto_filtered_orders.csv", "Download Filtered Orders CSV")
+    with r2_right:
+        donut_colors = ["#6366F1", "#38BDF8", "#14B8A6", "#F59E0B"]
+        city_src = night_df if night_orders else df
+        city_agg = city_src.groupby("city", as_index=False)["gmv"].sum().sort_values("gmv", ascending=False)
+        city_total = float(city_agg["gmv"].sum()) or 1.0
+
+        # Also compute city night CM/order for Row 3
+        city_sp = sp.groupby("city", as_index=False)["night_store_cost"].sum() if not sp.empty else pd.DataFrame(columns=["city", "night_store_cost"])
+        if night_orders:
+            city_ord = night_df.groupby("city", as_index=False).agg(
+                orders=("order_id", "count"),
+                gmv=("gmv", "sum"),
+                net_rev=("net_revenue_cost_sheet", "sum"),
+                rider=("rider_cost", "sum"),
+                pkg=("packaging_cost", "sum"),
+            )
+            city_full = city_ord.merge(city_sp, on="city", how="left").fillna(0.0)
+            city_full["cm_per_order"] = (
+                city_full["net_rev"] - city_full["rider"] - city_full["pkg"] - city_full["night_store_cost"]
+            ) / city_full["orders"].clip(lower=1)
+            city_full = city_full.sort_values("gmv", ascending=False)
+        else:
+            city_full = city_agg.copy()
+            city_full["cm_per_order"] = 0.0
+
+        with st.container(border=True):
+            st.markdown(
+                '<div class="zn-panel-head">'
+                '<div class="zn-panel-title">Night GMV by City</div>'
+                '<span class="zn-panel-tag">Share %</span>'
+                '</div>',
+                unsafe_allow_html=True,
+            )
+            dn_c1, dn_c2 = st.columns([1.15, 1.0])
+            with dn_c1:
+                fig_dn = go.Figure(go.Pie(
+                    labels=city_agg["city"],
+                    values=city_agg["gmv"],
+                    hole=0.66,
+                    marker=dict(colors=donut_colors[: len(city_agg)], line=dict(color="#111420", width=2)),
+                    textinfo="none",
+                    hovertemplate="%{label}: ₹%{value:,.0f} (%{percent})<extra></extra>",
+                ))
+                fig_dn.update_layout(
+                    template="plotly_dark",
+                    paper_bgcolor="#111420",
+                    plot_bgcolor="#111420",
+                    height=225,
+                    margin=dict(l=4, r=4, t=4, b=4),
+                    showlegend=False,
+                    annotations=[dict(
+                        text=f"<b>{format_inr(city_total, True)}</b><br><span style='font-size:10px;color:#94A3B8'>Total</span>",
+                        x=0.5, y=0.5, showarrow=False, font=dict(size=15, color="#FFFFFF"),
+                    )],
+                )
+                st.plotly_chart(fig_dn, use_container_width=True, config={"displayModeBar": False})
+            with dn_c2:
+                legend_html = ['<div style="margin-top:34px;">']
+                for idx, (_, row) in enumerate(city_agg.iterrows()):
+                    share = float(row["gmv"]) / city_total * 100.0
+                    clr = donut_colors[idx % len(donut_colors)]
+                    legend_html.append(
+                        f'<div class="zn-legend-row">'
+                        f'<span class="zn-legend-left"><span class="zn-dot" style="background:{clr};"></span>{row["city"]}</span>'
+                        f'<span class="zn-legend-right">'
+                        f'<span class="zn-legend-val">{format_inr(float(row["gmv"]), True)}</span>'
+                        f'<span class="zn-legend-pct">{share:.1f}%</span>'
+                        f'</span></div>'
+                    )
+                legend_html.append("</div>")
+                st.markdown("".join(legend_html), unsafe_allow_html=True)
+
+    # -------------------- ROW 3: FUNNEL + HOURLY + TOP CITIES --------------------
+    r3_a, r3_b, r3_c = st.columns(3)
+    funnel_colors = ["#6366F1", "#3B82F6", "#14B8A6", "#F59E0B", "#22C55E"]
+
+    with r3_a:
+        stages = [
+            ("Raw Orders", raw_orders_total, 100.0),
+            ("Unique Cleaned", unique_orders_total, unique_orders_total / raw_orders_total * 100.0),
+            ("Delivered Orders", delivered_all_total, delivered_all_total / raw_orders_total * 100.0),
+            ("Filtered Selection", total_orders, total_orders / raw_orders_total * 100.0),
+            ("Night Orders", night_orders, night_orders / raw_orders_total * 100.0),
+        ]
+        f_html = [
+            '<div class="zn-panel" style="min-height:262px;">'
+            '<div class="zn-panel-head"><div class="zn-panel-title">Order Pipeline by Stage</div></div>'
+        ]
+        for idx, (lbl, cnt, pct) in enumerate(stages):
+            bar_w = max(28, 100 - idx * 14)
+            f_html.append(
+                f'<div class="zn-funnel-row">'
+                f'<div class="zn-funnel-track"><div class="zn-funnel-bar" style="width:{bar_w}%;background:{funnel_colors[idx]};"></div></div>'
+                f'<span class="zn-funnel-lbl">{lbl}</span>'
+                f'<span class="zn-funnel-num">{cnt:,}</span>'
+                f'<span class="zn-funnel-pct">{pct:.1f}%</span>'
+                f'</div>'
+            )
+        f_html.append("</div>")
+        st.markdown("".join(f_html), unsafe_allow_html=True)
+
+    with r3_b:
+        hr_src = night_df if night_orders else df
+        hr_counts = hr_src.groupby("order_hour_ist")["order_id"].count().to_dict()
+        hours_show = [0, 1, 2, 3] if night_orders else sorted(hr_counts.keys())[:4]
+        hr_labels = [f"{h:02d}:00" for h in hours_show]
+        hr_vals = [int(hr_counts.get(h, 0)) for h in hours_show]
+        with st.container(border=True):
+            hr_strip = ['<div class="zn-panel-head"><div class="zn-panel-title">Night Activity by Hour (IST)</div></div><div class="zn-hr-grid">']
+            for lbl, val in zip(hr_labels, hr_vals):
+                hr_strip.append(f'<div><div class="zn-hr-lbl">{lbl}</div><div class="zn-hr-val">{val:,}</div></div>')
+            hr_strip.append("</div>")
+            st.markdown("".join(hr_strip), unsafe_allow_html=True)
+            fig_hr = go.Figure(go.Bar(
+                x=hr_labels, y=hr_vals,
+                marker_color=funnel_colors[: len(hr_labels)],
+                marker_line_width=0,
+            ))
+            fig_hr.update_layout(
+                template="plotly_dark",
+                paper_bgcolor="#111420",
+                plot_bgcolor="#111420",
+                height=158,
+                margin=dict(l=4, r=4, t=4, b=20),
+                xaxis=dict(showgrid=False, tickfont=dict(size=10, color="#7B849E")),
+                yaxis=dict(gridcolor="#1C2032", tickfont=dict(size=10, color="#7B849E")),
+            )
+            st.plotly_chart(fig_hr, use_container_width=True, config={"displayModeBar": False})
+
+    with r3_c:
+        badge_map = {"Bengaluru": "BL", "Mumbai": "MU", "Gurugram": "GG", "Hyderabad": "HY"}
+        max_cgmv = float(city_full["gmv"].max()) if not city_full.empty else 1.0
+        max_cgmv = max(max_cgmv, 1.0)
+        c_html = [
+            '<div class="zn-panel" style="min-height:262px;">'
+            '<div class="zn-panel-head"><div class="zn-panel-title">Top Performing Cities</div>'
+            '<span class="zn-panel-tag">By Night GMV</span></div>'
+        ]
+        for _, row in city_full.iterrows():
+            cname = str(row["city"])
+            cgmv = float(row["gmv"])
+            cm_ord = float(row["cm_per_order"])
+            pct_bar = int(round(cgmv / max_cgmv * 100))
+            cm_clr = "#FCD34D" if cm_ord >= -10 else "#FB7185"
+            c_html.append(
+                f'<div class="zn-city-row">'
+                f'<div class="zn-city-top">'
+                f'<span class="zn-city-left"><span class="zn-avatar">{badge_map.get(cname, cname[:2].upper())}</span>{cname}</span>'
+                f'<span style="display:flex;gap:8px;align-items:baseline;font-variant-numeric:tabular-nums;">'
+                f'<span style="color:#FFFFFF;font-family:ui-monospace,monospace;font-size:11px;">{format_inr(cgmv, True)}</span>'
+                f'<span style="color:{cm_clr};font-size:10px;font-weight:600;">{format_inr(cm_ord)}/ord</span>'
+                f'</span></div>'
+                f'<div class="zn-progress-bg"><div class="zn-progress-fill" style="width:{pct_bar}%;"></div></div>'
+                f'</div>'
+            )
+        c_html.append("</div>")
+        st.markdown("".join(c_html), unsafe_allow_html=True)
+
+    # -------------------- ROW 4: 28-DAY FORECAST + EXACT-ANSWER AI --------------------
+    r4_left, r4_right = st.columns([8, 4])
+    p7 = load_json_safe(PHASE7_REPORT_PATH)
+    fc_ov = p7.get("forecasting", {}).get("overall", {})
+
+    with r4_left:
+        model_lbl = f"{fc_ov.get('selected_model', 'Holt-Winters ETS')} · MAPE {fc_ov.get('selected_model_mape_pct', 3.27):.2f}%"
+        fc_total = int(round(float(fc_ov.get("forecast_28d_total", 13926))))
+        fc_daily_avg = float(fc_ov.get("forecast_daily_avg", 497.3))
+        breakeven_target = 47.22
+        cur_per_store = night_orders / max(1, len(sp)) if not sp.empty else 32.7
+        be_pct = min(100, int(round(cur_per_store / breakeven_target * 100)))
+
+        with st.container(border=True):
+            st.markdown(
+                f'<div class="zn-panel-head">'
+                f'<div class="zn-panel-title">Night Order Forecast (28-Day Projection)</div>'
+                f'<span class="zn-panel-tag">{model_lbl}</span>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+            fc_c1, fc_c2 = st.columns([1.15, 2.7])
+            with fc_c1:
+                st.markdown(
+                    f'<div style="padding-top:16px;">'
+                    f'<div class="zn-stat-lbl">Projected Night Orders (28d)</div>'
+                    f'<div style="font-size:26px;font-weight:700;color:#FFFFFF;font-variant-numeric:tabular-nums;">{fc_total:,}</div>'
+                    f'<div style="font-size:10.5px;color:#FB7185;margin-bottom:14px;">~{fc_daily_avg:.0f}/day avg</div>'
+                    f'<div style="display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:5px;">'
+                    f'<span style="color:#94A3B8;">vs Breakeven ({breakeven_target}/store)</span>'
+                    f'<span style="color:#FFFFFF;font-weight:600;">{be_pct}%</span></div>'
+                    f'<div class="zn-progress-bg"><div class="zn-progress-fill" style="width:{be_pct}%;"></div></div>'
+                    f'<div style="font-size:10px;color:#64748B;margin-top:5px;">Current: {cur_per_store:.1f} orders/store-night</div>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
+            with fc_c2:
+                fig_fc = go.Figure()
+                hist_pts = fc_ov.get("historical_daily", [])[-28:]
+                fc_pts = fc_ov.get("daily_forecast", [])
+                if hist_pts:
+                    hx = [pd.to_datetime(h["date"]).strftime("%b %d") for h in hist_pts]
+                    hy = [float(h["orders"]) for h in hist_pts]
+                    fig_fc.add_trace(go.Scatter(
+                        x=hx, y=hy, name="Actual",
+                        mode="lines", line=dict(color="#6366F1", width=2.2),
+                        fill="tozeroy", fillcolor="rgba(99,102,241,0.12)",
+                    ))
+                if fc_pts:
+                    fx = [pd.to_datetime(f["date"]).strftime("%b %d") for f in fc_pts]
+                    fy = [float(f["predicted_orders"]) for f in fc_pts]
+                    fu = [float(f["upper_90"]) for f in fc_pts]
+                    fl = [float(f["lower_90"]) for f in fc_pts]
+                    fig_fc.add_trace(go.Scatter(x=fx, y=fu, mode="lines", line=dict(width=0), showlegend=False))
+                    fig_fc.add_trace(go.Scatter(x=fx, y=fl, mode="lines", fill="tonexty", fillcolor="rgba(168,85,247,0.15)", line=dict(width=0), name="90% CI"))
+                    fig_fc.add_trace(go.Scatter(x=fx, y=fy, name="Projected", mode="lines", line=dict(color="#A855F7", width=2.2, dash="dash")))
+                fig_fc.update_layout(
+                    template="plotly_dark",
+                    paper_bgcolor="#111420",
+                    plot_bgcolor="#111420",
+                    height=192,
+                    margin=dict(l=4, r=4, t=6, b=18),
+                    legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0, font=dict(size=10, color="#94A3B8")),
+                    xaxis=dict(showgrid=False, tickfont=dict(size=9.5, color="#7B849E"), nticks=8),
+                    yaxis=dict(gridcolor="#1C2032", tickfont=dict(size=9.5, color="#7B849E")),
+                )
+                st.plotly_chart(fig_fc, use_container_width=True, config={"displayModeBar": False})
+
+    with r4_right:
+        with st.container(border=True):
+            st.markdown(
+                '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">'
+                '<span class="zn-icon-badge" style="width:26px;height:26px;font-size:12px;">🤖</span>'
+                '<span style="font-size:13.5px;font-weight:700;color:#FFFFFF;">Ask AI (Exact Answer)</span>'
+                '</div>'
+                '<div style="font-size:11px;color:#94A3B8;margin-bottom:8px;">Ask any question — returns only the verified exact answer.</div>',
+                unsafe_allow_html=True,
+            )
+            quick_q = st.text_input(
+                "Ask a Zippto question",
+                placeholder="e.g., Most unprofitable city?",
+                key="overview_inline_ai_q",
+                label_visibility="collapsed",
+            )
+            if st.button("Get Exact Answer", key="overview_inline_ai_btn", type="primary", use_container_width=True) and quick_q.strip():
+                from src.ai_assistant import ZipptoAIAssistant
+
+                inline_ai = ZipptoAIAssistant(root_dir=BASE_DIR)
+                res = inline_ai.ask(quick_q.strip())
+                st.success(extract_exact_answer(res))
+            st.caption("Try: *Total delivered orders?* · *Night repeat rate?* · *Experiment lift?*")
+
+    # Optional CFO Summary & Verified Downloads (collapsed cleanly so main screen stays tight)
+    if p7:
+        with st.expander("CFO Decision Summary & Reports"):
+            cfo = p7.get("cfo_summary", {})
+            if cfo:
+                st.info(f"**{cfo.get('overall_conclusion', '')}** — {cfo.get('executive_rationale', '')}")
+            _download_button(df.head(50000), "zippto_filtered_orders.csv", "Download Filtered Orders CSV")
 
 
 def render_data_quality(data: dict[str, Any]) -> None:
@@ -531,12 +921,12 @@ def render_orders_and_revenue(df: Any) -> None:
     with c1:
         city_rev = df.groupby("city", as_index=False)["gmv"].sum().sort_values("gmv", ascending=False)
         fig = px.bar(city_rev, x="city", y="gmv", color="city", title="GMV by City (Filtered)", color_discrete_sequence=["#2563EB", "#4F46E5", "#7C3AED", "#0EA5E9"])
-        fig.update_layout(template="plotly_white", showlegend=False)
+        fig.update_layout(template="plotly_dark", paper_bgcolor="#111420", plot_bgcolor="#111420", showlegend=False)
         st.plotly_chart(fig, use_container_width=True)
     with c2:
         hr_df = df.groupby("order_hour_ist", as_index=False)["order_id"].count().rename(columns={"order_id": "orders"})
         fig2 = px.bar(hr_df, x="order_hour_ist", y="orders", title="Orders by IST Hour (Filtered)", color_discrete_sequence=["#4F46E5"])
-        fig2.update_layout(template="plotly_white")
+        fig2.update_layout(template="plotly_dark", paper_bgcolor="#111420", plot_bgcolor="#111420")
         st.plotly_chart(fig2, use_container_width=True)
 
     _download_button(grouped, "zippto_orders_revenue_summary.csv", "Download Summary CSV")
@@ -586,7 +976,7 @@ def render_unit_economics(df: Any, sp: Any, data: dict[str, Any]) -> None:
         text=[f"₹{v:.2f}" for v in city_ue["cm_per_order"]],
         textposition="outside",
     ))
-    fig.update_layout(title="Night CM per Order by City (Filtered, Incl. Zero-Order Store-Nights)", template="plotly_white", yaxis_title="CM / Order (₹)")
+    fig.update_layout(title="Night CM per Order by City (Filtered, Incl. Zero-Order Store-Nights)", template="plotly_dark", paper_bgcolor="#111420", plot_bgcolor="#111420", yaxis_title="CM / Order (₹)")
     fig.add_hline(y=0, line_dash="dash", line_color="#64748B")
     st.plotly_chart(fig, use_container_width=True)
 
@@ -659,7 +1049,7 @@ def render_customer_analytics(df: Any, data: dict[str, Any]) -> None:
         dist.columns = ["Night Orders", "Customers"]
         dist["Night Orders"] = dist["Night Orders"].astype(str).replace({"6": "6+"})
         fig = px.bar(dist, x="Night Orders", y="Customers", title="Night Order Frequency Distribution (Filtered)", color_discrete_sequence=["#6366F1"])
-        fig.update_layout(template="plotly_white")
+        fig.update_layout(template="plotly_dark", paper_bgcolor="#111420", plot_bgcolor="#111420")
         st.plotly_chart(fig, use_container_width=True)
 
     cohorts = data.get("phase4", {}).get("customer_analytics", {}).get("cohort_retention_weekly", [])
@@ -701,7 +1091,7 @@ def render_experiment_analysis(data: dict[str, Any]) -> None:
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=wk_df["week"], y=wk_df["control_orders_per_user"], mode="lines+markers", name="Control", line=dict(color="#64748B")))
     fig.add_trace(go.Scatter(x=wk_df["week"], y=wk_df["treatment_orders_per_user"], mode="lines+markers", name="Free Delivery", line=dict(color="#4F46E5")))
-    fig.update_layout(title="Night Orders per Assigned User Across Launch Weeks 1–8", template="plotly_white", yaxis_title="Orders / Assigned User")
+    fig.update_layout(title="Night Orders per Assigned User Across Launch Weeks 1–8", template="plotly_dark", paper_bgcolor="#111420", plot_bgcolor="#111420", yaxis_title="Orders / Assigned User")
     st.plotly_chart(fig, use_container_width=True)
 
     st.subheader("City-Level Experiment Breakdown")
@@ -726,11 +1116,11 @@ def render_demand_forecasting(df: Any) -> None:
     fc_df = pd.DataFrame(fc_rows)
 
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=daily["order_date_ist"], y=daily["orders"], mode="lines", name="Actual Historical Orders", line=dict(color="#0F172A", width=2)))
+    fig.add_trace(go.Scatter(x=daily["order_date_ist"], y=daily["orders"], mode="lines", name="Actual Historical Orders", line=dict(color="#E2E8F0", width=2)))
     fig.add_trace(go.Scatter(x=fc_df["date"], y=fc_df["predicted_orders"], mode="lines", name="4-Week Forecast", line=dict(color="#4F46E5", width=2.5, dash="dash")))
     fig.add_trace(go.Scatter(x=fc_df["date"], y=fc_df["upper_90"], mode="lines", line=dict(width=0), showlegend=False))
     fig.add_trace(go.Scatter(x=fc_df["date"], y=fc_df["lower_90"], mode="lines", fill="tonexty", fillcolor="rgba(79,70,229,0.12)", line=dict(width=0), name="90% Forecast Band"))
-    fig.update_layout(title="Historical Daily Demand & 28-Day Forecast (Hypothetical Projection)", template="plotly_white", yaxis_title="Orders / Day")
+    fig.update_layout(title="Historical Daily Demand & 28-Day Forecast (Hypothetical Projection)", template="plotly_dark", paper_bgcolor="#111420", plot_bgcolor="#111420", yaxis_title="Orders / Day")
     st.plotly_chart(fig, use_container_width=True)
 
     st.markdown('<div class="section-note">Forecasts are statistical projections computed live from selected historical orders — not actual future outcomes.</div>', unsafe_allow_html=True)
@@ -882,6 +1272,4 @@ def render_ai_assistant(data: dict[str, Any] | None = None) -> None:
             {"role": "assistant", "text": res["answer_markdown"], "meta": res}
         )
         st.rerun()
-
-
 

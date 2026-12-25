@@ -1,5 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
-import { spawn } from 'child_process';
+import { spawn, spawnSync } from 'child_process';
 import dotenv from 'dotenv';
 import express, { type Request, type Response } from 'express';
 import fs from 'fs';
@@ -12,6 +12,26 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 const CLI_SCRIPT = path.resolve(__dirname, 'scripts', 'assistant_cli.py');
+
+let cachedPythonCmd: string | null = null;
+function resolvePythonCommand(): string {
+  if (cachedPythonCmd) return cachedPythonCmd;
+  const override = process.env.PYTHON_BIN?.trim();
+  const candidates = override ? [override, 'python3', 'python', 'py'] : ['python3', 'python', 'py'];
+  for (const cmd of candidates) {
+    try {
+      const check = spawnSync(cmd, ['--version'], { stdio: 'ignore' });
+      if (check.status === 0) {
+        cachedPythonCmd = cmd;
+        return cmd;
+      }
+    } catch {
+      // try next candidate
+    }
+  }
+  cachedPythonCmd = 'python3';
+  return cachedPythonCmd;
+}
 
 interface PythonBridgeResult {
   ok: boolean;
@@ -67,7 +87,7 @@ function ensureDatabaseReady(): Promise<void> {
       'sys.exit(res.returncode)',
     ].join('\n');
 
-    const child = spawn('python', ['-c', bootstrapPy], {
+    const child = spawn(resolvePythonCommand(), ['-c', bootstrapPy], {
       cwd: __dirname,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
@@ -95,7 +115,7 @@ function ensureDatabaseReady(): Promise<void> {
 async function callPythonAssistant(payload: Record<string, unknown>): Promise<PythonBridgeResult> {
   await ensureDatabaseReady();
   return new Promise((resolve, reject) => {
-    const child = spawn('python', [CLI_SCRIPT], {
+    const child = spawn(resolvePythonCommand(), [CLI_SCRIPT], {
       cwd: __dirname,
       stdio: ['pipe', 'pipe', 'pipe'],
     });
@@ -325,6 +345,10 @@ async function explainResultsWithGemini(
 
 const app = express();
 app.use(express.json({ limit: '1mb' }));
+
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({ ok: true });
+});
 
 app.get('/api/assistant/health', (_req: Request, res: Response) => {
   res.json({
@@ -556,7 +580,9 @@ app.get('/api/phase7/reports/:type', (req: Request, res: Response) => {
 });
 
 const DOWNLOADS_DIR = path.resolve(__dirname, 'public', 'downloads');
-app.use('/downloads', express.static(DOWNLOADS_DIR, { fallthrough: false }));
+if (fs.existsSync(DOWNLOADS_DIR)) {
+  app.use('/downloads', express.static(DOWNLOADS_DIR, { fallthrough: false }));
+}
 
 async function start() {
   const isProd = process.env.NODE_ENV === 'production';
@@ -571,7 +597,11 @@ async function start() {
     app.use(vite.middlewares);
   } else if (fs.existsSync(distDir)) {
     app.use(express.static(distDir));
-    app.get('/{*splat}', (_req, res) => {
+    app.get('*', (req, res) => {
+      if (req.path.startsWith('/api/')) {
+        res.status(404).json({ ok: false, error: 'API route not found.' });
+        return;
+      }
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
