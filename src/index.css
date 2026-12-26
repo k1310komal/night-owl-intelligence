@@ -11,6 +11,7 @@
     font-family: var(--font-sans);
     background-color: #090b11;
     color: #f1f5f9;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   h1, h2, h3 {
@@ -37,4 +38,214 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #3d3670;
+}
+
+/* =====================================================================
+   BRIGHT (LIGHT) THEME OVERRIDES — Activated via <html data-theme="bright">
+   Unlayered intentionally so it cleanly overrides Tailwind dark utilities
+   across all dashboard views without modifying every component file.
+   ===================================================================== */
+html[data-theme="bright"],
+html[data-theme="bright"] body {
+  background-color: #f4f6fb;
+  color: #0f172a;
+}
+
+/* Bright scrollbars */
+html[data-theme="bright"] ::-webkit-scrollbar-track {
+  background: #eef2f7;
+}
+html[data-theme="bright"] ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+html[data-theme="bright"] ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Main page & header backgrounds */
+html[data-theme="bright"] .bg-\[\#090B11\],
+html[data-theme="bright"] .bg-\[\#090b11\],
+html[data-theme="bright"] .bg-\[\#070B14\],
+html[data-theme="bright"] .bg-\[\#0B1120\],
+html[data-theme="bright"] .bg-slate-950 {
+  background-color: #f4f6fb !important;
+}
+html[data-theme="bright"] .bg-\[\#090B11\]\/95 {
+  background-color: rgba(244, 246, 251, 0.92) !important;
+}
+
+/* Sidebar & elevated panels */
+html[data-theme="bright"] .bg-\[\#0C0E16\],
+html[data-theme="bright"] .bg-\[\#0b0d16\],
+html[data-theme="bright"] .bg-\[\#0D101B\] {
+  background-color: #ffffff !important;
+}
+
+/* Primary cards & surfaces */
+html[data-theme="bright"] .bg-\[\#111420\],
+html[data-theme="bright"] .bg-\[\#111827\],
+html[data-theme="bright"] .bg-slate-900,
+html[data-theme="bright"] .bg-slate-900\/60,
+html[data-theme="bright"] .bg-slate-900\/50,
+html[data-theme="bright"] .bg-slate-900\/40,
+html[data-theme="bright"] .bg-slate-900\/30 {
+  background-color: #ffffff !important;
+}
+
+/* Nested subtle surfaces / pills / hover rows */
+html[data-theme="bright"] .bg-\[\#131624\],
+html[data-theme="bright"] .bg-\[\#16192a\],
+html[data-theme="bright"] .bg-\[\#161a2b\],
+html[data-theme="bright"] .bg-\[\#181b2e\],
+html[data-theme="bright"] .bg-\[\#1B1F30\],
+html[data-theme="bright"] .bg-\[\#1C2032\],
+html[data-theme="bright"] .bg-slate-950\/75,
+html[data-theme="bright"] .bg-slate-950\/60,
+html[data-theme="bright"] .bg-slate-950\/50,
+html[data-theme="bright"] .bg-slate-800,
+html[data-theme="bright"] .bg-slate-800\/80,
+html[data-theme="bright"] .bg-slate-800\/60 {
+  background-color: #f1f5f9 !important;
+}
+
+/* Active nav item & Ask AI subtle indigo surfaces */
+html[data-theme="bright"] .bg-\[\#17152e\],
+html[data-theme="bright"] .bg-\[\#221e44\],
+html[data-theme="bright"] .bg-\[\#282157\],
+html[data-theme="bright"] .bg-indigo-950\/40,
+html[data-theme="bright"] .bg-indigo-950\/25 {
+  background-color: #eef2ff !important;
+}
+html[data-theme="bright"] .from-\[\#282157\] {
+  --tw-gradient-from: #eef2ff !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(238, 242, 255, 0)) !important;
+}
+html[data-theme="bright"] .to-\[\#1a1838\] {
+  --tw-gradient-to: #e0e7ff !important;
+}
+html[data-theme="bright"] .from-slate-900 {
+  --tw-gradient-from: #ffffff !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255, 255, 255, 0)) !important;
+}
+html[data-theme="bright"] .via-slate-900 {
+  --tw-gradient-via: #f8fafc !important;
+}
+html[data-theme="bright"] .to-slate-800\/60 {
+  --tw-gradient-to: #eef2f7 !important;
+}
+html[data-theme="bright"] .hover\:bg-\[\#131624\]:hover,
+html[data-theme="bright"] .hover\:bg-\[\#221e44\]:hover {
+  background-color: #e2e8f0 !important;
+}
+html[data-theme="bright"] .bg-rose-950\/30 {
+  background-color: #fff1f2 !important;
+}
+
+/* Soft subtle card borders */
+html[data-theme="bright"] .border-\[\#1A1E2F\],
+html[data-theme="bright"] .border-\[\#1E2235\],
+html[data-theme="bright"] .border-\[\#262b42\],
+html[data-theme="bright"] .border-\[\#272b42\],
+html[data-theme="bright"] .border-\[\#282d46\],
+html[data-theme="bright"] .border-\[\#2d3250\],
+html[data-theme="bright"] .border-slate-800,
+html[data-theme="bright"] .border-slate-800\/80,
+html[data-theme="bright"] .border-slate-700,
+html[data-theme="bright"] .border-slate-700\/70,
+html[data-theme="bright"] .border-slate-600 {
+  border-color: #e2e8f0 !important;
+}
+html[data-theme="bright"] .divide-slate-800\/60 > :not(:first-child),
+html[data-theme="bright"] .divide-slate-800\/70 > :not(:first-child) {
+  border-color: #e2e8f0 !important;
+}
+
+/* Crisp readable ink typography */
+html[data-theme="bright"] .text-white,
+html[data-theme="bright"] .text-slate-100,
+html[data-theme="bright"] .text-slate-200 {
+  color: #0f172a !important;
+}
+html[data-theme="bright"] .text-slate-300 {
+  color: #334155 !important;
+}
+html[data-theme="bright"] .text-slate-400 {
+  color: #475569 !important;
+}
+html[data-theme="bright"] .text-slate-500,
+html[data-theme="bright"] .text-slate-600 {
+  color: #64748b !important;
+}
+html[data-theme="bright"] .hover\:text-white:hover,
+html[data-theme="bright"] .hover\:text-slate-100:hover {
+  color: #0f172a !important;
+}
+
+/* Deepened semantic colors for strong contrast on white */
+html[data-theme="bright"] .text-indigo-100,
+html[data-theme="bright"] .text-indigo-200,
+html[data-theme="bright"] .text-indigo-300,
+html[data-theme="bright"] .text-indigo-400 {
+  color: #4338ca !important;
+}
+html[data-theme="bright"] .text-emerald-300,
+html[data-theme="bright"] .text-emerald-400 {
+  color: #047857 !important;
+}
+html[data-theme="bright"] .text-rose-100,
+html[data-theme="bright"] .text-rose-200,
+html[data-theme="bright"] .text-rose-400 {
+  color: #be123c !important;
+}
+html[data-theme="bright"] .text-amber-100,
+html[data-theme="bright"] .text-amber-200,
+html[data-theme="bright"] .text-amber-300,
+html[data-theme="bright"] .text-amber-400 {
+  color: #b45309 !important;
+}
+
+/* Keep white text strictly white inside solid colored buttons/badges */
+html[data-theme="bright"] .bg-indigo-600,
+html[data-theme="bright"] .bg-indigo-600 *,
+html[data-theme="bright"] .bg-indigo-500,
+html[data-theme="bright"] .bg-indigo-500 *,
+html[data-theme="bright"] .bg-gradient-to-br.from-indigo-500,
+html[data-theme="bright"] .bg-gradient-to-br.from-indigo-500 *,
+html[data-theme="bright"] .bg-gradient-to-r.from-indigo-500,
+html[data-theme="bright"] .bg-gradient-to-r.from-indigo-500 *,
+html[data-theme="bright"] .text-white[style*="background-color"],
+html[data-theme="bright"] [style*="background-color"] .text-white {
+  color: #ffffff !important;
+}
+
+/* Inputs, textareas & selects */
+html[data-theme="bright"] input,
+html[data-theme="bright"] textarea,
+html[data-theme="bright"] select {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Recharts gridlines, tick labels & tooltips in Bright mode */
+html[data-theme="bright"] .recharts-cartesian-grid line {
+  stroke: #e2e8f0 !important;
+}
+html[data-theme="bright"] .recharts-cartesian-axis-tick text {
+  fill: #475569 !important;
+}
+html[data-theme="bright"] .recharts-default-tooltip {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08) !important;
+}
+html[data-theme="bright"] .recharts-tooltip-label {
+  color: #0f172a !important;
+}
+
+/* Subtle elevation shadow on cards in Bright mode */
+html[data-theme="bright"] .rounded-xl.border,
+html[data-theme="bright"] .rounded-lg.border {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
